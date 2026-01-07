@@ -70,7 +70,7 @@ export default function TimeConverterPage() {
     if (isNaN(minutes) || isNaN(seconds)) return "Total: 0:00 = 0 + (0/60) = 0.00";
 
     const totalMinutes = (mmaRound - 1) * 5 + minutes;
-    const decimalVal = (totalMinutes + seconds / 60).toFixed(1);
+    const decimalVal = (totalMinutes + seconds / 60).toFixed(2);
     const totalTimeFormatted = `${totalMinutes}:${seconds.toString().padStart(2, "0")}`;
     
     return `Fight Ended at ${minutes}:${seconds.toString().padStart(2, "0")} of Round ${mmaRound}\n\nTotal Fight Time = ${totalTimeFormatted} = ${totalMinutes} + (${seconds}/60) = ${decimalVal}`;
