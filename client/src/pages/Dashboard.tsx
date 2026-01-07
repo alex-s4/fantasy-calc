@@ -1,5 +1,4 @@
 import { useState } from 'react';
-import { useCalculations, useCreateCalculation, useDeleteCalculation } from '@/hooks/use-calculations';
 import { StatInput } from '@/components/StatInput';
 import { ScoreBreakdown } from '@/components/ScoreBreakdown';
 import { Button } from '@/components/ui/button';
@@ -19,7 +18,6 @@ import {
 } from 'lucide-react';
 import { motion, AnimatePresence } from 'framer-motion';
 import { useToast } from '@/hooks/use-toast';
-import { z } from 'zod';
 
 const SCORING_RULES = {
   points: 1,
@@ -32,9 +30,8 @@ const SCORING_RULES = {
 
 export default function Dashboard() {
   const { toast } = useToast();
-  const { data: history, isLoading } = useCalculations();
-  const createMutation = useCreateCalculation();
-  const deleteMutation = useDeleteCalculation();
+  const history = []; // Mock history
+  const isLoading = false;
 
   const [playerName, setPlayerName] = useState('');
   const [stats, setStats] = useState({
@@ -82,44 +79,17 @@ export default function Dashboard() {
   const currentScore = calculateScore();
 
   const handleSave = async () => {
-    if (!playerName.trim()) {
-      toast({
-        title: "Player Name Required",
-        description: "Please enter a player name to save this calculation.",
-        variant: "destructive",
-      });
-      return;
-    }
-
-    try {
-      await createMutation.mutateAsync({
-        playerName,
-        ...stats,
-        fantasyScore: currentScore.toFixed(2),
-      });
-      toast({
-        title: "Saved!",
-        description: `${playerName}'s score of ${currentScore.toFixed(1)} has been saved.`,
-      });
-      // Reset form
-      setPlayerName('');
-      setStats({ points: 0, rebounds: 0, assists: 0, blocks: 0, steals: 0, turnovers: 0 });
-    } catch (error) {
-      toast({
-        title: "Error",
-        description: "Failed to save calculation. Please try again.",
-        variant: "destructive",
-      });
-    }
+    toast({
+      title: "Note",
+      description: "Backend functionality has been removed. History saving is disabled.",
+    });
   };
 
   const handleDelete = async (id: number) => {
-    try {
-      await deleteMutation.mutateAsync(id);
-      toast({ title: "Deleted", description: "History entry removed." });
-    } catch (error) {
-      toast({ title: "Error", description: "Could not delete entry.", variant: "destructive" });
-    }
+    toast({
+      title: "Note",
+      description: "Backend functionality has been removed.",
+    });
   };
 
   return (
@@ -215,21 +185,16 @@ export default function Dashboard() {
                 />
                 <Button 
                   onClick={handleSave} 
-                  disabled={createMutation.isPending}
                   className="h-12 px-8 text-lg font-semibold bg-primary hover:bg-primary/90 text-primary-foreground shadow-lg shadow-primary/20 hover:shadow-primary/40 transition-all duration-300"
                 >
-                  {createMutation.isPending ? "Saving..." : (
-                    <>
-                      <Save className="w-5 h-5 mr-2" />
-                      Save Score
-                    </>
-                  )}
+                  <Save className="w-5 h-5 mr-2" />
+                  Save Score
                 </Button>
               </div>
             </Card>
 
-            {/* History Section */}
-            <div className="space-y-4">
+            {/* History Section (Disabled) */}
+            <div className="space-y-4 opacity-50 pointer-events-none">
               <div className="flex items-center gap-3 px-2">
                 <History className="w-5 h-5 text-muted-foreground" />
                 <h3 className="text-xl font-bold text-white">Recent Calculations</h3>
