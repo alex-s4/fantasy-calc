@@ -219,8 +219,8 @@ export default function Dashboard() {
                 </div>
 
                 <div className="h-[300px]">
-                  {currentScore > 0 ? (
-                    <ScoreBreakdown stats={stats} />
+                  {currentScore !== 0 ? (
+                    <ScoreBreakdown stats={stats} rules={SCORING_RULES} />
                   ) : (
                     <div className="h-full flex flex-col items-center justify-center text-center p-6 space-y-4 opacity-50">
                       <div className="p-4 rounded-full bg-white/5">

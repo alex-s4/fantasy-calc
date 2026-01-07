@@ -1,28 +1,57 @@
 import { PieChart, Pie, Cell, ResponsiveContainer, Tooltip } from 'recharts';
-import { motion } from 'framer-motion';
 
 interface BreakdownProps {
-  stats: {
-    points: number;
-    rebounds: number;
-    assists: number;
-    blocks: number;
-    steals: number;
-    turnovers: number;
-  };
+  stats: Record<string, number>;
+  rules: Record<string, number>;
 }
 
-export function ScoreBreakdown({ stats }: BreakdownProps) {
-  const data = [
-    { name: 'Points', value: stats.points * 1, color: '#F97316' }, // Primary Orange
-    { name: 'Rebounds', value: stats.rebounds * 1.2, color: '#3B82F6' }, // Blue
-    { name: 'Assists', value: stats.assists * 1.5, color: '#10B981' }, // Emerald
-    { name: 'Blocks', value: stats.blocks * 3, color: '#8B5CF6' }, // Violet
-    { name: 'Steals', value: stats.steals * 3, color: '#EC4899' }, // Pink
-  ].filter(d => d.value > 0);
+export function ScoreBreakdown({ stats, rules }: BreakdownProps) {
+  const data = Object.entries(stats)
+    .map(([key, value]) => {
+      const multiplier = rules[key];
+      const points = value * multiplier;
+      
+      // Use distinct colors for different stats
+      const colors: Record<string, string> = {
+        // Basketball
+        points: '#F97316',
+        rebounds: '#3B82F6',
+        assists: '#10B981',
+        blocks: '#8B5CF6',
+        steals: '#EC4899',
+        turnovers: '#EF4444',
+        // Baseball Hitter
+        single: '#3B82F6',
+        double: '#10B981',
+        triple: '#F59E0B',
+        homeRun: '#F97316',
+        runScored: '#EC4899',
+        rbi: '#8B5CF6',
+        walk: '#06B6D4',
+        hbp: '#6366F1',
+        stolenBase: '#14B8A6',
+        // Baseball Pitcher
+        win: '#F97316',
+        qualityStart: '#F59E0B',
+        strikeout: '#10B981',
+        outRecorded: '#3B82F6',
+        earnedRun: '#EF4444'
+      };
 
-  const turnoversPenalty = stats.turnovers * 1;
-  const totalScore = data.reduce((acc, curr) => acc + curr.value, 0) - turnoversPenalty;
+      const label = key.replace(/([A-Z])/g, ' $1').replace(/^./, str => str.toUpperCase());
+      
+      return { 
+        name: label, 
+        value: points, 
+        color: colors[key] || '#94A3B8'
+      };
+    })
+    .filter(d => d.value !== 0);
+
+  const positiveData = data.filter(d => d.value > 0);
+  const negativeData = data.filter(d => d.value < 0);
+  
+  const totalScore = data.reduce((acc, curr) => acc + curr.value, 0);
 
   return (
     <div className="h-full flex flex-col">
@@ -30,7 +59,7 @@ export function ScoreBreakdown({ stats }: BreakdownProps) {
         <ResponsiveContainer width="100%" height="100%">
           <PieChart>
             <Pie
-              data={data}
+              data={positiveData}
               cx="50%"
               cy="50%"
               innerRadius={60}
@@ -39,7 +68,7 @@ export function ScoreBreakdown({ stats }: BreakdownProps) {
               dataKey="value"
               stroke="none"
             >
-              {data.map((entry, index) => (
+              {positiveData.map((entry, index) => (
                 <Cell key={`cell-${index}`} fill={entry.color} />
               ))}
             </Pie>
@@ -62,25 +91,25 @@ export function ScoreBreakdown({ stats }: BreakdownProps) {
         </div>
       </div>
 
-      <div className="grid grid-cols-2 gap-2 mt-4">
-        {data.map((item) => (
+      <div className="grid grid-cols-2 gap-2 mt-4 max-h-[150px] overflow-y-auto pr-2 custom-scrollbar">
+        {positiveData.map((item) => (
           <div key={item.name} className="flex items-center justify-between text-sm px-3 py-2 rounded-lg bg-white/5 border border-white/5">
-            <div className="flex items-center gap-2">
-              <div className="w-2 h-2 rounded-full" style={{ backgroundColor: item.color }} />
-              <span className="text-muted-foreground">{item.name}</span>
+            <div className="flex items-center gap-2 overflow-hidden">
+              <div className="w-2 h-2 rounded-full shrink-0" style={{ backgroundColor: item.color }} />
+              <span className="text-muted-foreground truncate">{item.name}</span>
             </div>
-            <span className="font-mono font-medium text-white">{item.value.toFixed(1)}</span>
+            <span className="font-mono font-medium text-white shrink-0 ml-1">{item.value.toFixed(1)}</span>
           </div>
         ))}
-        {turnoversPenalty > 0 && (
-          <div className="flex items-center justify-between text-sm px-3 py-2 rounded-lg bg-red-500/10 border border-red-500/20 col-span-2">
-            <div className="flex items-center gap-2">
-              <div className="w-2 h-2 rounded-full bg-red-500" />
-              <span className="text-red-400">Turnovers</span>
+        {negativeData.map((item) => (
+          <div key={item.name} className="flex items-center justify-between text-sm px-3 py-2 rounded-lg bg-red-500/10 border border-red-500/20 col-span-2">
+            <div className="flex items-center gap-2 overflow-hidden">
+              <div className="w-2 h-2 rounded-full bg-red-500 shrink-0" />
+              <span className="text-red-400 truncate">{item.name}</span>
             </div>
-            <span className="font-mono font-medium text-red-400">-{turnoversPenalty.toFixed(1)}</span>
+            <span className="font-mono font-medium text-red-400 shrink-0 ml-1">{item.value.toFixed(1)}</span>
           </div>
-        )}
+        ))}
       </div>
     </div>
   );

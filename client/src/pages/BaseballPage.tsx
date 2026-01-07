@@ -211,6 +211,23 @@ export default function BaseballPage() {
                       Copy
                     </Button>
                   </div>
+                  <div className="h-[300px]">
+                    {currentScore !== 0 ? (
+                      <ScoreBreakdown 
+                        stats={mode === 'hitter' ? hitterStats : pitcherStats} 
+                        rules={mode === 'hitter' ? HITTER_RULES : PITCHER_RULES} 
+                      />
+                    ) : (
+                      <div className="h-full flex flex-col items-center justify-center text-center p-6 space-y-4 opacity-50">
+                        <div className="p-4 rounded-full bg-white/5">
+                          <Activity className="w-8 h-8 text-muted-foreground" />
+                        </div>
+                        <p className="text-sm text-muted-foreground">
+                          Enter stats to see visualization breakdown
+                        </p>
+                      </div>
+                    )}
+                  </div>
                 </div>
               </Card>
               
