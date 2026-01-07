@@ -127,6 +127,11 @@ export default function Dashboard() {
                   Baseball
                 </Button>
               </Link>
+              <Link href="/football">
+                <Button variant="ghost" className="text-muted-foreground hover:text-white">
+                  Football
+                </Button>
+              </Link>
             </div>
           </div>
           

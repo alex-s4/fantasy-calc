@@ -90,7 +90,7 @@ export default function BaseballPage() {
     let lines: { label: string; multiplier: number; value: number; pointsLabel: string }[] = Object.entries(stats)
       .map(([key, val]) => {
         let label = key.replace(/([A-Z])/g, ' $1').replace(/^./, str => str.toUpperCase());
-        let multiplier = rules[key as keyof typeof rules];
+        let multiplier = (rules as any)[key];
         let value = val;
 
         if (key === 'inningsPitched') {
@@ -148,7 +148,7 @@ export default function BaseballPage() {
                 Baseball PrizePicks scoring calculator
               </p>
             </div>
-            <div className="flex gap-2">
+            <div className="flex flex-wrap gap-2">
               <Link href="/">
                 <Button variant="ghost" className="text-muted-foreground hover:text-white">
                   Basketball
@@ -157,6 +157,11 @@ export default function BaseballPage() {
               <Link href="/baseball">
                 <Button variant="secondary" className="bg-primary text-white hover:bg-primary/90">
                   Baseball
+                </Button>
+              </Link>
+              <Link href="/football">
+                <Button variant="ghost" className="text-muted-foreground hover:text-white">
+                  Football
                 </Button>
               </Link>
             </div>
