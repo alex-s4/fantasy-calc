@@ -47,8 +47,11 @@ export function StatInput({
           type="number"
           min="0"
           className="w-full text-center bg-transparent border-none text-2xl font-bold font-mono focus:ring-0 p-0 [appearance:textfield] [&::-webkit-outer-spin-button]:appearance-none [&::-webkit-inner-spin-button]:appearance-none"
-          value={value}
-          onChange={(e) => onChangeValue(Math.max(0, parseInt(e.target.value) || 0))}
+          value={value === 0 ? '' : value}
+          onChange={(e) => {
+            const val = e.target.value === '' ? 0 : parseInt(e.target.value);
+            onChangeValue(Math.max(0, val || 0));
+          }}
           {...props}
         />
 
