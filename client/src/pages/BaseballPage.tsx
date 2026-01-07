@@ -60,7 +60,7 @@ export default function BaseballPage() {
   const [pitcherStats, setPitcherStats] = useState({
     win: 0,
     strikeout: 0,
-    outRecorded: 0,
+    inningsPitched: 0,
     earnedRun: 0,
   });
   const [hideZeros, setHideZeros] = useState(false);
@@ -72,10 +72,11 @@ export default function BaseballPage() {
   };
 
   const calculatePitcherScore = () => {
-    const isQualityStart = pitcherStats.outRecorded >= 18 && pitcherStats.earnedRun <= 3;
+    const outs = pitcherStats.inningsPitched * 3;
+    const isQualityStart = outs >= 18 && pitcherStats.earnedRun <= 3;
     const baseScore = (pitcherStats.win * PITCHER_RULES.win) +
                      (pitcherStats.strikeout * PITCHER_RULES.strikeout) +
-                     (pitcherStats.outRecorded * PITCHER_RULES.outRecorded) +
+                     (outs * PITCHER_RULES.outRecorded) +
                      (pitcherStats.earnedRun * PITCHER_RULES.earnedRun);
     return baseScore + (isQualityStart ? PITCHER_RULES.qualityStart : 0);
   };
@@ -88,14 +89,22 @@ export default function BaseballPage() {
     
     let lines: { label: string; multiplier: number; value: number; pointsLabel: string }[] = Object.entries(stats)
       .map(([key, val]) => {
-        const label = key.replace(/([A-Z])/g, ' $1').replace(/^./, str => str.toUpperCase());
-        const multiplier = rules[key as keyof typeof rules];
+        let label = key.replace(/([A-Z])/g, ' $1').replace(/^./, str => str.toUpperCase());
+        let multiplier = rules[key as keyof typeof rules];
+        let value = val;
+
+        if (key === 'inningsPitched') {
+          label = 'Innings Pitched';
+          multiplier = 3; // 1 IP = 3 pts
+        }
+
         const pointsLabel = Math.abs(multiplier) === 1 ? 'pt' : 'pts';
-        return { label, multiplier, value: val, pointsLabel };
+        return { label, multiplier, value, pointsLabel };
       });
 
     if (mode === 'pitcher') {
-      const isQualityStart = pitcherStats.outRecorded >= 18 && pitcherStats.earnedRun <= 3;
+      const outs = pitcherStats.inningsPitched * 3;
+      const isQualityStart = outs >= 18 && pitcherStats.earnedRun <= 3;
       if (isQualityStart || !hideZeros) {
         lines.push({ 
           label: 'Quality Start', 
@@ -225,18 +234,18 @@ export default function BaseballPage() {
                           Quality Start
                         </div>
                         <div className={`px-2 py-0.5 rounded text-[10px] font-bold uppercase tracking-wider ${
-                          (pitcherStats.outRecorded >= 18 && pitcherStats.earnedRun <= 3) 
+                          (pitcherStats.inningsPitched * 3 >= 18 && pitcherStats.earnedRun <= 3) 
                             ? "bg-primary/20 text-primary border border-primary/20" 
                             : "bg-white/5 text-muted-foreground border border-white/10"
                         }`}>
-                          {(pitcherStats.outRecorded >= 18 && pitcherStats.earnedRun <= 3) ? "Active" : "Auto"}
+                          {(pitcherStats.inningsPitched * 3 >= 18 && pitcherStats.earnedRun <= 3) ? "Active" : "Auto"}
                         </div>
                       </div>
-                      <p className="text-xs text-muted-foreground">Auto-calculates at 18+ Outs & ≤3 ER</p>
+                      <p className="text-xs text-muted-foreground">Auto-calculates at 6+ IP & ≤3 ER</p>
                     </div>
 
                     <StatInput label="Strikeout" multiplier={PITCHER_RULES.strikeout} value={pitcherStats.strikeout} onChangeValue={(v) => setPitcherStats(s => ({...s, strikeout: v}))} icon={<Zap className="w-4 h-4" />} />
-                    <StatInput label="Out Recorded" multiplier={PITCHER_RULES.outRecorded} value={pitcherStats.outRecorded} onChangeValue={(v) => setPitcherStats(s => ({...s, outRecorded: v}))} icon={<Target className="w-4 h-4" />} />
+                    <StatInput label="Innings Pitched" multiplier={3} value={pitcherStats.inningsPitched} onChangeValue={(v) => setPitcherStats(s => ({...s, inningsPitched: v}))} icon={<Target className="w-4 h-4" />} />
                     <StatInput label="Earned Run" multiplier={PITCHER_RULES.earnedRun} value={pitcherStats.earnedRun} onChangeValue={(v) => setPitcherStats(s => ({...s, earnedRun: v}))} className="[&_input]:text-red-400 [&_label]:text-red-400/80" icon={<RotateCcw className="w-4 h-4" />} />
                   </div>
                 </TabsContent>
@@ -286,10 +295,16 @@ export default function BaseballPage() {
                           ? hitterStats 
                           : {
                               ...pitcherStats,
-                              qualityStart: (pitcherStats.outRecorded >= 18 && pitcherStats.earnedRun <= 3) ? 1 : 0
+                              qualityStart: (pitcherStats.inningsPitched * 3 >= 18 && pitcherStats.earnedRun <= 3) ? 1 : 0
                             }
                         } 
-                        rules={mode === 'hitter' ? HITTER_RULES : PITCHER_RULES} 
+                        rules={mode === 'hitter' 
+                          ? HITTER_RULES 
+                          : {
+                              ...PITCHER_RULES,
+                              inningsPitched: 3 // 1 IP = 3 pts
+                            }
+                        } 
                       />
                     ) : (
                       <div className="h-full flex flex-col items-center justify-center text-center p-6 space-y-4 opacity-50">
