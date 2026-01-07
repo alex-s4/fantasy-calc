@@ -1,37 +1,47 @@
-import { useState } from 'react';
-import { Link } from 'wouter';
-import { Button } from '@/components/ui/button';
-import { Card } from '@/components/ui/card';
-import { Input } from '@/components/ui/input';
-import { Label } from '@/components/ui/label';
-import { Trophy, Clock, ArrowRightLeft, Copy, Share2 } from 'lucide-react';
-import { useToast } from '@/hooks/use-toast';
+import { useState } from "react";
+import { Link } from "wouter";
+import { Button } from "@/components/ui/button";
+import { Card } from "@/components/ui/card";
+import { Input } from "@/components/ui/input";
+import { Label } from "@/components/ui/label";
+import { Trophy, Clock, ArrowRightLeft, Copy, Share2 } from "lucide-react";
+import { useToast } from "@/hooks/use-toast";
 
 export default function TimeConverterPage() {
   const { toast } = useToast();
-  const [time, setTime] = useState('');
-  
+  const [time, setTime] = useState("");
+
   const calculateDecimal = () => {
-    if (!time) return '0.00';
-    if (!time.includes(':')) {
+    if (!time) return "0.00";
+    if (!time.includes(":")) {
       const minutes = Number(time);
-      return isNaN(minutes) ? '0.00' : minutes.toFixed(2);
+      return isNaN(minutes) ? "0.00" : minutes.toFixed(2);
     }
-    const [minutesStr, secondsStr] = time.split(':');
+    const [minutesStr, secondsStr] = time.split(":");
     const minutes = Number(minutesStr || 0);
     const seconds = Number(secondsStr || 0);
-    if (isNaN(minutes) || isNaN(seconds)) return '0.00';
+    if (isNaN(minutes) || isNaN(seconds)) return "0.00";
     const decimalSeconds = seconds / 60;
     return (minutes + decimalSeconds).toFixed(2);
   };
 
   const decimalValue = calculateDecimal();
 
+  const generateBreakdownText = () => {
+    if (!time) return "Total: 0:00 = 0 + (0/60) = 0.00";
+    const [minutesStr, secondsStr] = time.includes(":") ? time.split(":") : [time, "0"];
+    const minutes = Number(minutesStr || 0);
+    const seconds = Number(secondsStr || 0);
+    if (isNaN(minutes) || isNaN(seconds)) return "Total: 0:00 = 0 + (0/60) = 0.00";
+    const decimalVal = (minutes + seconds / 60).toFixed(2);
+    return `Total: ${minutes}:${seconds.toString().padStart(2, "0")} = ${minutes} + (${seconds}/60) = ${decimalVal}`;
+  };
+
   const copyToClipboard = () => {
-    navigator.clipboard.writeText(decimalValue);
+    navigator.clipboard.writeText(generateBreakdownText());
     toast({
       title: "Copied!",
-      description: `${decimalValue} copied to clipboard.`,
+      description: "Breakdown copied to clipboard.",
     });
   };
 
@@ -44,19 +54,37 @@ export default function TimeConverterPage() {
               GT FANTASY<span className="text-primary ml-2">CALC</span>
             </h1>
             <div className="flex flex-wrap gap-2 mt-4">
-              <Link href="/"><Button variant="ghost">Basketball</Button></Link>
-              <Link href="/baseball"><Button variant="ghost">Baseball</Button></Link>
-              <Link href="/football"><Button variant="ghost">Football</Button></Link>
-              <Link href="/mma"><Button variant="ghost">MMA</Button></Link>
-              <Link href="/boxing"><Button variant="ghost">Boxing</Button></Link>
-              <Link href="/time-converter"><Button variant="secondary" className="bg-primary text-white">Time Converter</Button></Link>
+              <Link href="/">
+                <Button variant="ghost">Basketball</Button>
+              </Link>
+              <Link href="/baseball">
+                <Button variant="ghost">Baseball</Button>
+              </Link>
+              <Link href="/football">
+                <Button variant="ghost">Football</Button>
+              </Link>
+              <Link href="/mma">
+                <Button variant="ghost">MMA</Button>
+              </Link>
+              <Link href="/boxing">
+                <Button variant="ghost">Boxing</Button>
+              </Link>
+              <Link href="/time-converter">
+                <Button variant="secondary" className="bg-primary text-white">
+                  Time Converter
+                </Button>
+              </Link>
             </div>
           </div>
           <div className="flex items-center gap-4 bg-white/5 p-4 rounded-2xl border border-white/10">
             <Clock className="w-8 h-8 text-primary" />
             <div>
-              <p className="text-sm text-muted-foreground uppercase tracking-wider">Decimal Value</p>
-              <div className="text-3xl font-bold font-mono text-white glow-text">{decimalValue}</div>
+              <p className="text-sm text-muted-foreground uppercase tracking-wider">
+                Decimal Value
+              </p>
+              <div className="text-3xl font-bold font-mono text-white glow-text">
+                {decimalValue}
+              </div>
             </div>
           </div>
         </header>
@@ -65,30 +93,44 @@ export default function TimeConverterPage() {
           <Card className="glass-panel p-8 space-y-8">
             <div className="flex items-center gap-3">
               <ArrowRightLeft className="w-6 h-6 text-primary" />
-              <h2 className="text-2xl font-bold text-white uppercase italic">Time to Decimal</h2>
+              <h2 className="text-2xl font-bold text-white uppercase italic">
+                Time to Decimal
+              </h2>
             </div>
 
             <div className="space-y-6">
               <div className="space-y-2">
-                <Label htmlFor="time-input" className="text-sm font-semibold text-muted-foreground uppercase tracking-wider">Time (MM:SS)</Label>
+                <Label
+                  htmlFor="time-input"
+                  className="text-sm font-semibold text-muted-foreground uppercase tracking-wider"
+                >
+                  Time (MM:SS)
+                </Label>
                 <Input
                   id="time-input"
-                  placeholder="5:30"
+                  placeholder="mm:ss"
                   value={time}
                   onChange={(e) => setTime(e.target.value)}
                   className="bg-black/40 border-white/10 text-2xl h-16 text-center font-mono focus:border-primary"
                 />
-                <p className="text-xs text-muted-foreground italic">Format: Minutes:Seconds (e.g. 5:30 = 5.50)</p>
+                <p className="text-xs text-muted-foreground italic">
+                  Format: Minutes:Seconds (e.g. 5:30 = 5.50)
+                </p>
               </div>
 
-              <div className="pt-4">
-                <Button 
-                  onClick={copyToClipboard} 
-                  size="lg" 
+              <div className="space-y-4">
+                <textarea
+                  readOnly
+                  value={generateBreakdownText()}
+                  className="w-full h-32 bg-black/40 border border-white/10 rounded-xl p-4 font-mono text-sm text-muted-foreground focus:outline-none resize-none"
+                />
+                <Button
+                  onClick={copyToClipboard}
+                  size="lg"
                   className="w-full text-lg h-14 bg-primary hover:bg-primary/90"
                 >
                   <Share2 className="w-5 h-5 mr-2" />
-                  Copy Decimal Result
+                  Copy Breakdown
                 </Button>
               </div>
             </div>
