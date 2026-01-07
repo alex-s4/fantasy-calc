@@ -170,6 +170,16 @@ export default function BaseballPage() {
                   Football
                 </Button>
               </Link>
+              <Link href="/mma">
+                <Button variant="ghost" className="text-muted-foreground hover:text-white">
+                  MMA
+                </Button>
+              </Link>
+              <Link href="/boxing">
+                <Button variant="ghost" className="text-muted-foreground hover:text-white">
+                  Boxing
+                </Button>
+              </Link>
             </div>
           </div>
           

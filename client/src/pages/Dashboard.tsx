@@ -116,7 +116,7 @@ export default function Dashboard() {
                 Basketball PrizePicks scoring calculator
               </p>
             </div>
-            <div className="flex gap-2">
+            <div className="flex flex-wrap gap-2">
               <Link href="/">
                 <Button variant="secondary" className="bg-primary text-white hover:bg-primary/90">
                   Basketball
@@ -130,6 +130,16 @@ export default function Dashboard() {
               <Link href="/football">
                 <Button variant="ghost" className="text-muted-foreground hover:text-white">
                   Football
+                </Button>
+              </Link>
+              <Link href="/mma">
+                <Button variant="ghost" className="text-muted-foreground hover:text-white">
+                  MMA
+                </Button>
+              </Link>
+              <Link href="/boxing">
+                <Button variant="ghost" className="text-muted-foreground hover:text-white">
+                  Boxing
                 </Button>
               </Link>
             </div>
