@@ -94,8 +94,9 @@ export default function BaseballPage() {
         let value = val;
 
         if (key === 'inningsPitched') {
-          label = 'Innings Pitched';
-          multiplier = 3; // 1 IP = 3 pts
+          label = 'Out';
+          multiplier = 1; // 1 Out = 1 pt
+          value = val * 3; // Convert IP to Outs for breakdown
         }
 
         const pointsLabel = Math.abs(multiplier) === 1 ? 'pt' : 'pts';
@@ -300,6 +301,7 @@ export default function BaseballPage() {
                           ? hitterStats 
                           : {
                               ...pitcherStats,
+                              inningsPitched: pitcherStats.inningsPitched * 3, // Convert to outs for the breakdown display
                               qualityStart: (pitcherStats.inningsPitched * 3 >= 18 && pitcherStats.earnedRun <= 3) ? 1 : 0
                             }
                         } 
@@ -307,7 +309,7 @@ export default function BaseballPage() {
                           ? HITTER_RULES 
                           : {
                               ...PITCHER_RULES,
-                              inningsPitched: 3 // 1 IP = 3 pts
+                              inningsPitched: 1 // 1 Out = 1 pt
                             }
                         } 
                       />
