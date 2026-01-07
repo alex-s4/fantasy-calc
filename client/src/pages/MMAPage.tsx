@@ -21,9 +21,16 @@ const MMA_RULES = {
   significantStrikes: 0.5,
   takedowns: 5,
   knockdowns: 10,
-  submissionAttempt: 4,
-  win: 30,
-  finishBonus: 60
+  submissionAttempt: 4
+};
+
+const FIGHT_CONCLUSION_RULES = {
+  round1: 50,
+  round2: 40,
+  round3: 30,
+  round45: 20,
+  decision: 10,
+  none: 0
 };
 
 export default function MMAPage() {
@@ -33,15 +40,15 @@ export default function MMAPage() {
     significantStrikes: 0,
     takedowns: 0,
     knockdowns: 0,
-    submissionAttempt: 0,
-    win: 0,
-    finishBonus: 0
+    submissionAttempt: 0
   });
+  const [conclusion, setConclusion] = useState<keyof typeof FIGHT_CONCLUSION_RULES>('none');
 
   const calculateScore = () => {
-    return Object.entries(stats).reduce((acc, [key, val]) => {
+    const baseScore = Object.entries(stats).reduce((acc, [key, val]) => {
       return acc + (val * MMA_RULES[key as keyof typeof MMA_RULES]);
     }, 0);
+    return baseScore + FIGHT_CONCLUSION_RULES[conclusion];
   };
 
   const currentScore = calculateScore();
@@ -52,6 +59,22 @@ export default function MMAPage() {
       const multiplier = MMA_RULES[key as keyof typeof MMA_RULES];
       return { label, multiplier, value: val };
     });
+
+    if (conclusion !== 'none' || !hideZeros) {
+      const labelMap: Record<string, string> = {
+        round1: '1st Round Win',
+        round2: '2nd Round Win',
+        round3: '3rd Round Win',
+        round45: '4th/5th Round Win',
+        decision: 'Decision Win',
+        none: 'Draw/Loss'
+      };
+      lines.push({
+        label: labelMap[conclusion],
+        multiplier: FIGHT_CONCLUSION_RULES[conclusion],
+        value: 1
+      });
+    }
 
     const displayLines = hideZeros ? lines.filter(l => l.value !== 0) : lines;
     const formattedLines = displayLines.map(l => 
@@ -103,16 +126,31 @@ export default function MMAPage() {
                 <StatInput label="Knockdowns" multiplier={10} value={stats.knockdowns} onChangeValue={(v) => setStats(s => ({...s, knockdowns: v}))} icon={<Zap className="w-4 h-4" />} />
                 <StatInput label="Sub. Attempt" multiplier={4} value={stats.submissionAttempt} onChangeValue={(v) => setStats(s => ({...s, submissionAttempt: v}))} icon={<Target className="w-4 h-4" />} />
                 <div className="space-y-4 p-4 bg-white/5 rounded-xl border border-white/10">
-                  <Label className="text-sm text-muted-foreground uppercase tracking-wider">Outcome Bonuses</Label>
-                  <div className="flex flex-col gap-3">
-                    <div className="flex items-center justify-between">
-                      <Label htmlFor="win-bonus">Win Bonus (+30)</Label>
-                      <Checkbox id="win-bonus" checked={stats.win === 1} onCheckedChange={(v) => setStats(s => ({...s, win: v ? 1 : 0}))} />
-                    </div>
-                    <div className="flex items-center justify-between">
-                      <Label htmlFor="finish-bonus">Finish Bonus (+60)</Label>
-                      <Checkbox id="finish-bonus" checked={stats.finishBonus === 1} onCheckedChange={(v) => setStats(s => ({...s, finishBonus: v ? 1 : 0}))} />
-                    </div>
+                  <Label className="text-sm text-muted-foreground uppercase tracking-wider">Fight Conclusion Bonus</Label>
+                  <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 mt-2">
+                    {[
+                      { id: 'round1', label: '1st Round Win', pts: 50 },
+                      { id: 'round2', label: '2nd Round Win', pts: 40 },
+                      { id: 'round3', label: '3rd Round Win', pts: 30 },
+                      { id: 'round45', label: '4th/5th Round Win', pts: 20 },
+                      { id: 'decision', label: 'Decision Win', pts: 10 },
+                      { id: 'none', label: 'Draw/Loss', pts: 0 }
+                    ].map((opt) => (
+                      <div key={opt.id} className="flex items-center space-x-2">
+                        <input
+                          type="radio"
+                          id={opt.id}
+                          name="conclusion"
+                          className="w-4 h-4 border-white/20 text-primary focus:ring-primary bg-transparent"
+                          checked={conclusion === opt.id}
+                          onChange={() => setConclusion(opt.id as any)}
+                        />
+                        <Label htmlFor={opt.id} className="text-sm cursor-pointer flex justify-between w-full">
+                          <span>{opt.label}</span>
+                          <span className="text-primary font-mono">+{opt.pts}</span>
+                        </Label>
+                      </div>
+                    ))}
                   </div>
                 </div>
               </div>
@@ -130,7 +168,16 @@ export default function MMAPage() {
               <textarea readOnly value={generateBreakdownText()} className="w-full h-48 bg-black/40 border border-white/10 rounded-xl p-4 font-mono text-sm text-muted-foreground mb-4" />
               <Button onClick={copyToClipboard} className="w-full"><Share2 className="w-4 h-4 mr-2" /> Copy Breakdown</Button>
               <div className="h-[250px] mt-6">
-                <ScoreBreakdown stats={stats} rules={MMA_RULES} />
+                <ScoreBreakdown 
+                  stats={{
+                    ...stats,
+                    conclusion: FIGHT_CONCLUSION_RULES[conclusion]
+                  }} 
+                  rules={{
+                    ...MMA_RULES,
+                    conclusion: 1
+                  }} 
+                />
               </div>
             </Card>
           </div>
