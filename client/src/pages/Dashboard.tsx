@@ -175,63 +175,9 @@ export default function Dashboard() {
                 />
               </div>
             </Card>
-
-            {/* History Section (Disabled) */}
-            <div className="space-y-4 opacity-50 pointer-events-none">
-              <div className="flex items-center gap-3 px-2">
-                <History className="w-5 h-5 text-muted-foreground" />
-                <h3 className="text-xl font-bold text-white">Recent Calculations</h3>
-              </div>
-              
-              <div className="grid gap-4">
-                <AnimatePresence>
-                  {isLoading ? (
-                    <div className="text-center py-12 text-muted-foreground">Loading history...</div>
-                  ) : history?.length === 0 ? (
-                    <div className="text-center py-12 bg-card/30 rounded-2xl border border-white/5 border-dashed">
-                      <p className="text-muted-foreground">No calculations saved yet.</p>
-                    </div>
-                  ) : (
-                    history?.map((item) => (
-                      <motion.div
-                        key={item.id}
-                        initial={{ opacity: 0, y: 10 }}
-                        animate={{ opacity: 1, y: 0 }}
-                        exit={{ opacity: 0, scale: 0.95 }}
-                        className="group flex items-center justify-between p-4 bg-card/40 hover:bg-card/60 border border-white/5 hover:border-primary/20 rounded-xl transition-all duration-300"
-                      >
-                        <div className="flex flex-col gap-1">
-                          <span className="font-bold text-white text-lg">{item.playerName}</span>
-                          <span className="text-xs text-muted-foreground font-mono">
-                            {item.points}PTS • {item.rebounds}REB • {item.assists}AST
-                          </span>
-                        </div>
-                        
-                        <div className="flex items-center gap-6">
-                          <div className="text-right">
-                            <span className="block text-xs text-muted-foreground uppercase tracking-wider">Score</span>
-                            <span className="text-2xl font-bold font-mono text-primary">
-                              {Number(item.fantasyScore).toFixed(1)}
-                            </span>
-                          </div>
-                          <Button
-                            variant="ghost"
-                            size="icon"
-                            onClick={() => handleDelete(item.id)}
-                            className="opacity-0 group-hover:opacity-100 text-muted-foreground hover:text-red-400 hover:bg-red-400/10 transition-all"
-                          >
-                            <Trash2 className="w-4 h-4" />
-                          </Button>
-                        </div>
-                      </motion.div>
-                    ))
-                  )}
-                </AnimatePresence>
-              </div>
-            </div>
           </div>
 
-            {/* Right Sidebar - Visualization */}
+          {/* Right Sidebar - Visualization */}
           <div className="space-y-6">
             <Card className="glass-panel p-6 sticky top-6">
               <h3 className="text-lg font-bold text-white mb-4 flex items-center gap-2">
