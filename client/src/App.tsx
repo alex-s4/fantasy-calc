@@ -8,6 +8,7 @@ import BaseballPage from "@/pages/BaseballPage";
 import FootballPage from "@/pages/FootballPage";
 import MMAPage from "@/pages/MMAPage";
 import BoxingPage from "@/pages/BoxingPage";
+import TimeConverterPage from "@/pages/TimeConverterPage";
 import NotFound from "@/pages/not-found";
 
 function Router() {
@@ -18,6 +19,7 @@ function Router() {
       <Route path="/football" component={FootballPage} />
       <Route path="/mma" component={MMAPage} />
       <Route path="/boxing" component={BoxingPage} />
+      <Route path="/time-converter" component={TimeConverterPage} />
       <Route component={NotFound} />
     </Switch>
   );

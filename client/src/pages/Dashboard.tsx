@@ -184,6 +184,14 @@ export default function Dashboard() {
                   Boxing
                 </Button>
               </Link>
+              <Link href="/time-converter">
+                <Button
+                  variant="ghost"
+                  className="text-muted-foreground hover:text-white"
+                >
+                  Time Converter
+                </Button>
+              </Link>
             </div>
           </div>
 

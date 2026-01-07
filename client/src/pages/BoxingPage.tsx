@@ -101,6 +101,7 @@ export default function BoxingPage() {
               <Link href="/football"><Button variant="ghost">Football</Button></Link>
               <Link href="/mma"><Button variant="ghost">MMA</Button></Link>
               <Link href="/boxing"><Button variant="secondary" className="bg-primary text-white">Boxing</Button></Link>
+              <Link href="/time-converter"><Button variant="ghost">Time Converter</Button></Link>
             </div>
           </div>
           <div className="flex items-center gap-4 bg-white/5 p-4 rounded-2xl border border-white/10">
