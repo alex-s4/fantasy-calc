@@ -110,13 +110,11 @@ export default function Dashboard() {
             <div className="flex gap-2">
               <Link href="/">
                 <Button variant="secondary" className="bg-primary text-white hover:bg-primary/90">
-                  <Dribbble className="w-4 h-4 mr-2" />
                   Basketball
                 </Button>
               </Link>
               <Link href="/baseball">
                 <Button variant="ghost" className="text-muted-foreground hover:text-white">
-                  <Activity className="w-4 h-4 mr-2 rotate-45" />
                   Baseball
                 </Button>
               </Link>
