@@ -33,7 +33,6 @@ export default function Dashboard() {
   const history = []; // Mock history
   const isLoading = false;
 
-  const [playerName, setPlayerName] = useState('');
   const [stats, setStats] = useState({
     points: 0,
     rebounds: 0,
@@ -78,12 +77,12 @@ export default function Dashboard() {
 
   const currentScore = calculateScore();
 
-  const handleSave = async () => {
-    toast({
-      title: "Note",
-      description: "Backend functionality has been removed. History saving is disabled.",
-    });
-  };
+//   const handleSave = async () => {
+//     toast({
+//       title: "Note",
+//       description: "Backend functionality has been removed. History saving is disabled.",
+//     });
+//   };
 
   const handleDelete = async (id: number) => {
     toast({
@@ -174,22 +173,6 @@ export default function Dashboard() {
                   className="[&_input]:text-red-400 [&_label]:text-red-400/80"
                   icon={<Activity className="w-4 h-4" />}
                 />
-              </div>
-
-              <div className="flex flex-col md:flex-row gap-4 pt-6 border-t border-white/10">
-                <Input
-                  placeholder="Player Name (e.g. LeBron James)"
-                  value={playerName}
-                  onChange={(e) => setPlayerName(e.target.value)}
-                  className="bg-secondary/50 border-white/10 text-lg h-12"
-                />
-                <Button 
-                  onClick={handleSave} 
-                  className="h-12 px-8 text-lg font-semibold bg-primary hover:bg-primary/90 text-primary-foreground shadow-lg shadow-primary/20 hover:shadow-primary/40 transition-all duration-300"
-                >
-                  <Save className="w-5 h-5 mr-2" />
-                  Save Score
-                </Button>
               </div>
             </Card>
 
