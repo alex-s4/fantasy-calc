@@ -4,7 +4,14 @@ import { Button } from "@/components/ui/button";
 import { Card } from "@/components/ui/card";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
-import { Trophy, Clock, ArrowRightLeft, Copy, Share2, RotateCcw } from "lucide-react";
+import {
+  Trophy,
+  Clock,
+  ArrowRightLeft,
+  Copy,
+  Share2,
+  RotateCcw,
+} from "lucide-react";
 import { useToast } from "@/hooks/use-toast";
 
 export default function TimeConverterPage() {
@@ -29,10 +36,13 @@ export default function TimeConverterPage() {
 
   const generateBreakdownText = () => {
     if (!time) return "Total: 0:00 = 0 + (0/60) = 0.00";
-    const [minutesStr, secondsStr] = time.includes(":") ? time.split(":") : [time, "0"];
+    const [minutesStr, secondsStr] = time.includes(":")
+      ? time.split(":")
+      : [time, "0"];
     const minutes = Number(minutesStr || 0);
     const seconds = Number(secondsStr || 0);
-    if (isNaN(minutes) || isNaN(seconds)) return "Total: 0:00 = 0 + (0/60) = 0.00";
+    if (isNaN(minutes) || isNaN(seconds))
+      return "Total: 0:00 = 0 + (0/60) = 0.00";
     const decimalVal = (minutes + seconds / 60).toFixed(2);
     return `Total: ${minutes}:${seconds.toString().padStart(2, "0")} = ${minutes} + (${seconds}/60) = ${decimalVal}`;
   };
@@ -77,7 +87,9 @@ export default function TimeConverterPage() {
             </div>
           </div>
           <div className="flex items-center gap-4 bg-white/5 p-4 rounded-2xl border border-white/10">
-            <Clock className="w-8 h-8 text-primary" />
+            <div className="p-3 bg-primary/20 rounded-xl text-primary">
+              <Clock className="w-8 h-8 text-primary" />
+            </div>
             <div>
               <p className="text-sm text-muted-foreground uppercase tracking-wider">
                 Decimal Value

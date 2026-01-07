@@ -328,22 +328,8 @@ export default function FootballPage() {
                 </div>
               </div>
               <div className="space-y-4">
-                <div className="relative">
-                  <textarea
-                    readOnly
-                    value={generateBreakdownText()}
-                    className="w-full h-64 bg-black/40 border border-white/10 rounded-xl p-4 font-mono text-sm text-muted-foreground resize-none focus:outline-none"
-                  />
-                  <Button
-                    size="sm"
-                    variant="secondary"
-                    onClick={copyToClipboard}
-                    className="absolute top-2 right-2 h-8 px-3 text-xs"
-                  >
-                    <Share2 className="w-3 h-3 mr-2" />
-                    Copy
-                  </Button>
-                </div>
+              <textarea readOnly value={generateBreakdownText()} className="w-full h-48 bg-black/40 border border-white/10 rounded-xl p-4 font-mono text-sm text-muted-foreground mb-4 focus:outline-none resize-none" />
+              <Button onClick={copyToClipboard} className="w-full"><Share2 className="w-4 h-4 mr-2" /> Copy Breakdown</Button>
                 <div className="h-[300px]">
                   {currentScore !== 0 ? (
                     <ScoreBreakdown stats={stats} rules={FOOTBALL_RULES} />
