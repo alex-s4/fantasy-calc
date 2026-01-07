@@ -1,26 +1,26 @@
-import { useState } from 'react';
-import { Link } from 'wouter';
-import { StatInput } from '@/components/StatInput';
-import { ScoreBreakdown } from '@/components/ScoreBreakdown';
-import { Button } from '@/components/ui/button';
-import { Input } from '@/components/ui/input';
-import { Card } from '@/components/ui/card';
-import { Checkbox } from '@/components/ui/checkbox';
-import { Label } from '@/components/ui/label';
-import { 
-  Trophy, 
-  History, 
-  Trash2, 
-  Save, 
-  Dribbble, 
-  Hand, 
-  Share2, 
-  ShieldAlert, 
-  Grab, 
-  Activity 
-} from 'lucide-react';
-import { motion, AnimatePresence } from 'framer-motion';
-import { useToast } from '@/hooks/use-toast';
+import { useState } from "react";
+import { Link } from "wouter";
+import { StatInput } from "@/components/StatInput";
+import { ScoreBreakdown } from "@/components/ScoreBreakdown";
+import { Button } from "@/components/ui/button";
+import { Input } from "@/components/ui/input";
+import { Card } from "@/components/ui/card";
+import { Checkbox } from "@/components/ui/checkbox";
+import { Label } from "@/components/ui/label";
+import {
+  Trophy,
+  History,
+  Trash2,
+  Save,
+  Dribbble,
+  Hand,
+  Share2,
+  ShieldAlert,
+  Grab,
+  Activity,
+} from "lucide-react";
+import { motion, AnimatePresence } from "framer-motion";
+import { useToast } from "@/hooks/use-toast";
 
 const SCORING_RULES = {
   points: 1,
@@ -48,22 +48,50 @@ export default function Dashboard() {
 
   const generateBreakdownText = () => {
     const lines = [
-      { label: 'Points', multiplier: SCORING_RULES.points, value: stats.points },
-      { label: 'Rebounds', multiplier: SCORING_RULES.rebounds, value: stats.rebounds },
-      { label: 'Assists', multiplier: SCORING_RULES.assists, value: stats.assists },
-      { label: 'Blocks', multiplier: SCORING_RULES.blocks, value: stats.blocks },
-      { label: 'Steals', multiplier: SCORING_RULES.steals, value: stats.steals },
-      { label: 'Turnovers', multiplier: SCORING_RULES.turnovers, value: stats.turnovers },
+      {
+        label: "Points",
+        multiplier: SCORING_RULES.points,
+        value: stats.points,
+      },
+      {
+        label: "Rebounds",
+        multiplier: SCORING_RULES.rebounds,
+        value: stats.rebounds,
+      },
+      {
+        label: "Assists",
+        multiplier: SCORING_RULES.assists,
+        value: stats.assists,
+      },
+      {
+        label: "Blocks",
+        multiplier: SCORING_RULES.blocks,
+        value: stats.blocks,
+      },
+      {
+        label: "Steals",
+        multiplier: SCORING_RULES.steals,
+        value: stats.steals,
+      },
+      {
+        label: "Turnovers",
+        multiplier: SCORING_RULES.turnovers,
+        value: stats.turnovers,
+      },
     ];
 
-    const displayLines = hideZeros ? lines.filter(l => l.value !== 0) : lines;
+    const displayLines = hideZeros ? lines.filter((l) => l.value !== 0) : lines;
 
-    const formattedLines = displayLines.map(l => 
-      `${l.value} ${l.label} (${l.multiplier} ${Math.abs(l.multiplier) === 1 ? 'pt' : 'pts'}) = ${(l.value * l.multiplier).toFixed(1)}`
+    const formattedLines = displayLines.map(
+      (l) =>
+        `${l.value} ${l.label} (${l.multiplier} ${Math.abs(l.multiplier) === 1 ? "pt" : "pts"}) = ${(l.value * l.multiplier).toFixed(1)}`,
     );
 
-    formattedLines.push('', `Total Fantasy Score = ${calculateScore().toFixed(1)}`);
-    return formattedLines.join('\n');
+    formattedLines.push(
+      "",
+      `Total Fantasy Score = ${calculateScore().toFixed(1)}`,
+    );
+    return formattedLines.join("\n");
   };
 
   const copyToClipboard = () => {
@@ -76,23 +104,23 @@ export default function Dashboard() {
 
   const calculateScore = () => {
     return (
-      (stats.points * SCORING_RULES.points) +
-      (stats.rebounds * SCORING_RULES.rebounds) +
-      (stats.assists * SCORING_RULES.assists) +
-      (stats.blocks * SCORING_RULES.blocks) +
-      (stats.steals * SCORING_RULES.steals) +
-      (stats.turnovers * SCORING_RULES.turnovers)
+      stats.points * SCORING_RULES.points +
+      stats.rebounds * SCORING_RULES.rebounds +
+      stats.assists * SCORING_RULES.assists +
+      stats.blocks * SCORING_RULES.blocks +
+      stats.steals * SCORING_RULES.steals +
+      stats.turnovers * SCORING_RULES.turnovers
     );
   };
 
   const currentScore = calculateScore();
 
-//   const handleSave = async () => {
-//     toast({
-//       title: "Note",
-//       description: "Backend functionality has been removed. History saving is disabled.",
-//     });
-//   };
+  //   const handleSave = async () => {
+  //     toast({
+  //       title: "Note",
+  //       description: "Backend functionality has been removed. History saving is disabled.",
+  //     });
+  //   };
 
   const handleDelete = async (id: number) => {
     toast({
@@ -104,7 +132,6 @@ export default function Dashboard() {
   return (
     <div className="min-h-screen bg-[radial-gradient(ellipse_at_top,_var(--tw-gradient-stops))] from-gray-900 via-[#0a0a0a] to-black p-4 md:p-8 lg:p-12">
       <div className="max-w-7xl mx-auto space-y-8">
-        
         {/* Header */}
         <header className="flex flex-col md:flex-row md:items-center justify-between gap-6 pb-8 border-b border-white/10">
           <div className="flex flex-col gap-4">
@@ -112,45 +139,62 @@ export default function Dashboard() {
               <h1 className="text-4xl md:text-5xl font-extrabold tracking-tight text-white font-display uppercase italic">
                 GT FANTASY<span className="text-primary ml-2">CALC</span>
               </h1>
-              <p className="mt-2 text-muted-foreground text-lg">
-                Basketball PrizePicks scoring calculator
-              </p>
+              {/* <p className="mt-2 text-muted-foreground text-lg">
+                Basketball scoring calculator
+              </p> */}
             </div>
             <div className="flex flex-wrap gap-2">
               <Link href="/">
-                <Button variant="secondary" className="bg-primary text-white hover:bg-primary/90">
+                <Button
+                  variant="secondary"
+                  className="bg-primary text-white hover:bg-primary/90"
+                >
                   Basketball
                 </Button>
               </Link>
               <Link href="/baseball">
-                <Button variant="ghost" className="text-muted-foreground hover:text-white">
+                <Button
+                  variant="ghost"
+                  className="text-muted-foreground hover:text-white"
+                >
                   Baseball
                 </Button>
               </Link>
               <Link href="/football">
-                <Button variant="ghost" className="text-muted-foreground hover:text-white">
+                <Button
+                  variant="ghost"
+                  className="text-muted-foreground hover:text-white"
+                >
                   Football
                 </Button>
               </Link>
               <Link href="/mma">
-                <Button variant="ghost" className="text-muted-foreground hover:text-white">
+                <Button
+                  variant="ghost"
+                  className="text-muted-foreground hover:text-white"
+                >
                   MMA
                 </Button>
               </Link>
               <Link href="/boxing">
-                <Button variant="ghost" className="text-muted-foreground hover:text-white">
+                <Button
+                  variant="ghost"
+                  className="text-muted-foreground hover:text-white"
+                >
                   Boxing
                 </Button>
               </Link>
             </div>
           </div>
-          
+
           <div className="flex items-center gap-4 bg-white/5 p-4 rounded-2xl border border-white/10 backdrop-blur-sm">
             <div className="p-3 bg-primary/20 rounded-xl text-primary">
               <Trophy className="w-8 h-8" />
             </div>
             <div>
-              <p className="text-sm font-medium text-muted-foreground uppercase tracking-wider">Current Score</p>
+              <p className="text-sm font-medium text-muted-foreground uppercase tracking-wider">
+                Current Score
+              </p>
               <div className="text-3xl font-bold font-mono text-white glow-text">
                 {currentScore.toFixed(1)}
               </div>
@@ -159,7 +203,6 @@ export default function Dashboard() {
         </header>
 
         <div className="grid grid-cols-1 lg:grid-cols-3 gap-8">
-          
           {/* Main Calculator */}
           <div className="lg:col-span-2 space-y-6">
             <Card className="glass-panel p-6 md:p-8">
@@ -169,46 +212,50 @@ export default function Dashboard() {
               </div>
 
               <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 mb-8">
-                <StatInput 
-                  label="Points" 
-                  multiplier={SCORING_RULES.points} 
-                  value={stats.points} 
-                  onChangeValue={(v) => setStats(s => ({...s, points: v}))}
+                <StatInput
+                  label="Points"
+                  multiplier={SCORING_RULES.points}
+                  value={stats.points}
+                  onChangeValue={(v) => setStats((s) => ({ ...s, points: v }))}
                   icon={<Dribbble className="w-4 h-4" />}
                 />
-                <StatInput 
-                  label="Rebounds" 
-                  multiplier={SCORING_RULES.rebounds} 
-                  value={stats.rebounds} 
-                  onChangeValue={(v) => setStats(s => ({...s, rebounds: v}))}
+                <StatInput
+                  label="Rebounds"
+                  multiplier={SCORING_RULES.rebounds}
+                  value={stats.rebounds}
+                  onChangeValue={(v) =>
+                    setStats((s) => ({ ...s, rebounds: v }))
+                  }
                   icon={<Grab className="w-4 h-4" />}
                 />
-                <StatInput 
-                  label="Assists" 
-                  multiplier={SCORING_RULES.assists} 
-                  value={stats.assists} 
-                  onChangeValue={(v) => setStats(s => ({...s, assists: v}))}
+                <StatInput
+                  label="Assists"
+                  multiplier={SCORING_RULES.assists}
+                  value={stats.assists}
+                  onChangeValue={(v) => setStats((s) => ({ ...s, assists: v }))}
                   icon={<Share2 className="w-4 h-4" />}
                 />
-                <StatInput 
-                  label="Blocks" 
-                  multiplier={SCORING_RULES.blocks} 
-                  value={stats.blocks} 
-                  onChangeValue={(v) => setStats(s => ({...s, blocks: v}))}
+                <StatInput
+                  label="Blocks"
+                  multiplier={SCORING_RULES.blocks}
+                  value={stats.blocks}
+                  onChangeValue={(v) => setStats((s) => ({ ...s, blocks: v }))}
                   icon={<Hand className="w-4 h-4" />}
                 />
-                <StatInput 
-                  label="Steals" 
-                  multiplier={SCORING_RULES.steals} 
-                  value={stats.steals} 
-                  onChangeValue={(v) => setStats(s => ({...s, steals: v}))}
+                <StatInput
+                  label="Steals"
+                  multiplier={SCORING_RULES.steals}
+                  value={stats.steals}
+                  onChangeValue={(v) => setStats((s) => ({ ...s, steals: v }))}
                   icon={<ShieldAlert className="w-4 h-4" />}
                 />
-                <StatInput 
-                  label="Turnovers" 
-                  multiplier={SCORING_RULES.turnovers} 
-                  value={stats.turnovers} 
-                  onChangeValue={(v) => setStats(s => ({...s, turnovers: v}))}
+                <StatInput
+                  label="Turnovers"
+                  multiplier={SCORING_RULES.turnovers}
+                  value={stats.turnovers}
+                  onChangeValue={(v) =>
+                    setStats((s) => ({ ...s, turnovers: v }))
+                  }
                   className="[&_input]:text-red-400 [&_label]:text-red-400/80"
                   icon={<Activity className="w-4 h-4" />}
                 />
@@ -225,18 +272,21 @@ export default function Dashboard() {
                   Score Breakdown
                 </h3>
                 <div className="flex items-center space-x-2">
-                  <Checkbox 
-                    id="hide-zeros-main" 
-                    checked={hideZeros} 
+                  <Checkbox
+                    id="hide-zeros-main"
+                    checked={hideZeros}
                     onCheckedChange={(v) => setHideZeros(!!v)}
                     className="border-white/20 data-[state=checked]:bg-primary data-[state=checked]:border-primary"
                   />
-                  <Label htmlFor="hide-zeros-main" className="text-xs text-muted-foreground cursor-pointer">
+                  <Label
+                    htmlFor="hide-zeros-main"
+                    className="text-xs text-muted-foreground cursor-pointer"
+                  >
                     Hide 0s
                   </Label>
                 </div>
               </div>
-              
+
               <div className="space-y-4">
                 <div className="relative">
                   <textarea
@@ -276,11 +326,12 @@ export default function Dashboard() {
             <div className="bg-gradient-to-br from-primary/20 to-transparent p-6 rounded-2xl border border-primary/20">
               <h4 className="font-bold text-white mb-2">Pro Tip</h4>
               <p className="text-sm text-primary-foreground/80">
-                Blocks and Steals are high-value stats (3x points). Defensive players can rack up fantasy points quickly without scoring many baskets.
+                Blocks and Steals are high-value stats (3x points). Defensive
+                players can rack up fantasy points quickly without scoring many
+                baskets.
               </p>
             </div>
           </div>
-
         </div>
       </div>
     </div>
