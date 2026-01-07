@@ -6,20 +6,11 @@ import { Button } from '@/components/ui/button';
 import { Card } from '@/components/ui/card';
 import { Checkbox } from '@/components/ui/checkbox';
 import { Label } from '@/components/ui/label';
-import { 
-  Trophy, 
-  Share2, 
-  Activity,
-  User,
-  Zap,
-  Star,
-  Target,
-  Flag,
-  RotateCcw
-} from 'lucide-react';
+import { Trophy, Share2, Activity, User, Zap, Star, Target, Flag, RotateCcw } from 'lucide-react';
 import { motion } from 'framer-motion';
 import { useToast } from '@/hooks/use-toast';
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
+import logoPng from "@assets/generated_images/minimalist_sports_fantasy_calculator_logo.png";
 
 const HITTER_RULES = {
   single: 3,
@@ -146,13 +137,11 @@ export default function BaseballPage() {
         {/* Header */}
         <header className="flex flex-col md:flex-row md:items-center justify-between gap-6 pb-8 border-b border-white/10">
           <div className="flex flex-col gap-4">
-            <div>
+            <div className="flex items-center gap-4">
+              <img src={logoPng} alt="GT Fantasy Calc Logo" className="w-12 h-12 rounded-xl object-contain border border-white/10 p-1 bg-white/5" />
               <h1 className="text-4xl md:text-5xl font-extrabold tracking-tight text-white font-display uppercase italic">
                 GT FANTASY<span className="text-primary ml-2">CALC</span>
               </h1>
-              {/* <p className="mt-2 text-muted-foreground text-lg">
-                Baseball PrizePicks scoring calculator
-              </p> */}
             </div>
             <div className="flex flex-wrap gap-2">
               <Link href="/">

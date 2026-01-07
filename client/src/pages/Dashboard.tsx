@@ -7,21 +7,10 @@ import { Input } from "@/components/ui/input";
 import { Card } from "@/components/ui/card";
 import { Checkbox } from "@/components/ui/checkbox";
 import { Label } from "@/components/ui/label";
-import {
-  Trophy,
-  History,
-  Trash2,
-  Save,
-  Dribbble,
-  Hand,
-  Share2,
-  ShieldAlert,
-  Grab,
-  Activity,
-  RotateCcw,
-} from "lucide-react";
+import { Trophy, History, Trash2, Save, Dribbble, Hand, Share2, ShieldAlert, Grab, Activity, RotateCcw } from "lucide-react";
 import { motion, AnimatePresence } from "framer-motion";
 import { useToast } from "@/hooks/use-toast";
+import logoPng from "@assets/generated_images/minimalist_sports_fantasy_calculator_logo.png";
 
 const SCORING_RULES = {
   points: 1,
@@ -116,13 +105,6 @@ export default function Dashboard() {
 
   const currentScore = calculateScore();
 
-  //   const handleSave = async () => {
-  //     toast({
-  //       title: "Note",
-  //       description: "Backend functionality has been removed. History saving is disabled.",
-  //     });
-  //   };
-
   const handleDelete = async (id: number) => {
     toast({
       title: "Note",
@@ -136,13 +118,11 @@ export default function Dashboard() {
         {/* Header */}
         <header className="flex flex-col md:flex-row md:items-center justify-between gap-6 pb-8 border-b border-white/10">
           <div className="flex flex-col gap-4">
-            <div>
+            <div className="flex items-center gap-4">
+              <img src={logoPng} alt="GT Fantasy Calc Logo" className="w-12 h-12 rounded-xl object-contain border border-white/10 p-1 bg-white/5" />
               <h1 className="text-4xl md:text-5xl font-extrabold tracking-tight text-white font-display uppercase italic">
                 GT FANTASY<span className="text-primary ml-2">CALC</span>
               </h1>
-              {/* <p className="mt-2 text-muted-foreground text-lg">
-                Basketball scoring calculator
-              </p> */}
             </div>
             <div className="flex flex-wrap gap-2">
               <Link href="/">
@@ -226,7 +206,9 @@ export default function Dashboard() {
               <div className="flex items-center justify-between mb-8">
                 <div className="flex items-center gap-3">
                   <Activity className="w-6 h-6 text-primary" />
-                  <h2 className="text-2xl font-bold text-white">Stat Entry</h2>
+                  <h2 className="text-2xl font-bold text-white uppercase italic">
+                    Stat Entry
+                  </h2>
                 </div>
                 <Button
                   variant="outline"
@@ -325,8 +307,14 @@ export default function Dashboard() {
               </div>
 
               <div className="space-y-4">
-              <textarea readOnly value={generateBreakdownText()} className="w-full h-48 bg-black/40 border border-white/10 rounded-xl p-4 font-mono text-sm text-muted-foreground mb-4 focus:outline-none resize-none" />
-              <Button onClick={copyToClipboard} className="w-full"><Share2 className="w-4 h-4 mr-2" /> Copy Breakdown</Button>
+                <textarea
+                  readOnly
+                  value={generateBreakdownText()}
+                  className="w-full h-48 bg-black/40 border border-white/10 rounded-xl p-4 font-mono text-sm text-muted-foreground mb-4 focus:outline-none resize-none"
+                />
+                <Button onClick={copyToClipboard} className="w-full">
+                  <Share2 className="w-4 h-4 mr-2" /> Copy Breakdown
+                </Button>
 
                 <div className="h-[300px]">
                   {currentScore !== 0 ? (

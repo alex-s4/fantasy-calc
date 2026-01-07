@@ -6,17 +6,9 @@ import { Button } from "@/components/ui/button";
 import { Card } from "@/components/ui/card";
 import { Checkbox } from "@/components/ui/checkbox";
 import { Label } from "@/components/ui/label";
-import {
-  Trophy,
-  Share2,
-  Activity,
-  Zap,
-  Target,
-  Shield,
-  Sword,
-  RotateCcw,
-} from "lucide-react";
+import { Trophy, Share2, Activity, Zap, Target, Shield, Sword, RotateCcw } from "lucide-react";
 import { useToast } from "@/hooks/use-toast";
+import logoPng from "@assets/generated_images/minimalist_sports_fantasy_calculator_logo.png";
 
 const MMA_RULES = {
   significantStrikes: 0.5,
@@ -98,11 +90,14 @@ export default function MMAPage() {
     <div className="min-h-screen bg-[radial-gradient(ellipse_at_top,_var(--tw-gradient-stops))] from-gray-900 via-[#0a0a0a] to-black p-4 md:p-8 lg:p-12">
       <div className="max-w-7xl mx-auto space-y-8">
         <header className="flex flex-col md:flex-row md:items-center justify-between gap-6 pb-8 border-b border-white/10">
-          <div>
-            <h1 className="text-4xl md:text-5xl font-extrabold tracking-tight text-white font-display uppercase italic">
-              GT FANTASY<span className="text-primary ml-2">CALC</span>
-            </h1>
-            <div className="flex flex-wrap gap-2 mt-4">
+          <div className="flex flex-col gap-4">
+            <div className="flex items-center gap-4">
+              <img src={logoPng} alt="GT Fantasy Calc Logo" className="w-12 h-12 rounded-xl object-contain border border-white/10 p-1 bg-white/5" />
+              <h1 className="text-4xl md:text-5xl font-extrabold tracking-tight text-white font-display uppercase italic">
+                GT FANTASY<span className="text-primary ml-2">CALC</span>
+              </h1>
+            </div>
+            <div className="flex flex-wrap gap-2">
               <Link href="/">
                 <Button variant="ghost">Basketball</Button>
               </Link>
