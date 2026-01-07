@@ -112,6 +112,9 @@ export default function MMAPage() {
               <Link href="/football">
                 <Button variant="ghost">Football</Button>
               </Link>
+              <Link href="/tennis">
+                <Button variant="ghost">Tennis</Button>
+              </Link>
               <Link href="/mma">
                 <Button variant="secondary" className="bg-primary text-white">
                   MMA

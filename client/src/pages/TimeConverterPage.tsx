@@ -73,6 +73,9 @@ export default function TimeConverterPage() {
               <Link href="/football">
                 <Button variant="ghost">Football</Button>
               </Link>
+              <Link href="/tennis">
+                <Button variant="ghost">Tennis</Button>
+              </Link>
               <Link href="/mma">
                 <Button variant="ghost">MMA</Button>
               </Link>

@@ -23,8 +23,7 @@ const TENNIS_RULES = {
   gameWon: 0.25,
   gameLost: -0.05,
   setWon: 2,
-  setLost: -1,
-  matchWon: 5
+  setLost: -1
 };
 
 export default function TennisPage() {
@@ -36,8 +35,7 @@ export default function TennisPage() {
     gameWon: 0,
     gameLost: 0,
     setWon: 0,
-    setLost: 0,
-    matchWon: 0
+    setLost: 0
   });
 
   const calculateScore = () => {
@@ -87,13 +85,29 @@ export default function TennisPage() {
               GT FANTASY<span className="text-primary ml-2">CALC</span>
             </h1>
             <div className="flex flex-wrap gap-2 mt-4">
-              <Link href="/"><Button variant="ghost">Basketball</Button></Link>
-              <Link href="/baseball"><Button variant="ghost">Baseball</Button></Link>
-              <Link href="/football"><Button variant="ghost">Football</Button></Link>
-              <Link href="/tennis"><Button variant="secondary" className="bg-primary text-white">Tennis</Button></Link>
-              <Link href="/mma"><Button variant="ghost">MMA</Button></Link>
-              <Link href="/boxing"><Button variant="ghost">Boxing</Button></Link>
-              <Link href="/time-converter"><Button variant="ghost">Time Converter</Button></Link>
+              <Link href="/">
+                <Button variant="ghost">Basketball</Button>
+              </Link>
+              <Link href="/baseball">
+                <Button variant="ghost">Baseball</Button>
+              </Link>
+              <Link href="/football">
+                <Button variant="ghost">Football</Button>
+              </Link>
+              <Link href="/tennis">
+                <Button variant="secondary" className="bg-primary text-white">
+                  Tennis
+                </Button>
+              </Link>
+              <Link href="/mma">
+                <Button variant="ghost">MMA</Button>
+              </Link>
+              <Link href="/boxing">
+                <Button variant="ghost">Boxing</Button>
+              </Link>
+              <Link href="/time-converter">
+                <Button variant="ghost">Time Converter</Button>
+              </Link>
             </div>
           </div>
           <div className="flex items-center gap-4 bg-white/5 p-4 rounded-2xl border border-white/10">
@@ -114,7 +128,7 @@ export default function TennisPage() {
                   <h2 className="text-2xl font-bold text-white uppercase italic">Match Stats</h2>
                 </div>
                 <Button variant="outline" size="sm" onClick={() => setStats({
-                  ace: 0, doubleFault: 0, gameWon: 0, gameLost: 0, setWon: 0, setLost: 0, matchWon: 0
+                  ace: 0, doubleFault: 0, gameWon: 0, gameLost: 0, setWon: 0, setLost: 0
                 })} className="h-8 border-white/10 hover:bg-white/5">
                   <RotateCcw className="w-3 h-3 mr-2" /> Clear
                 </Button>
@@ -127,15 +141,6 @@ export default function TennisPage() {
                 <StatInput label="Games Lost" multiplier={-0.05} value={stats.gameLost} onChangeValue={(v) => setStats(s => ({...s, gameLost: v}))} icon={<Activity className="w-4 h-4" />} className="[&_input]:text-red-400 [&_label]:text-red-400/80" />
                 <StatInput label="Sets Won" multiplier={2} value={stats.setWon} onChangeValue={(v) => setStats(s => ({...s, setWon: v}))} icon={<Zap className="w-4 h-4" />} />
                 <StatInput label="Sets Lost" multiplier={-1} value={stats.setLost} onChangeValue={(v) => setStats(s => ({...s, setLost: v}))} icon={<Activity className="w-4 h-4" />} className="[&_input]:text-red-400 [&_label]:text-red-400/80" />
-                <div className="flex flex-col space-y-3 p-5 bg-white/5 rounded-xl border border-white/10 h-full justify-center">
-                  <div className="flex items-center justify-between">
-                    <Label htmlFor="match-won" className="text-base font-bold text-white flex items-center gap-2 cursor-pointer">
-                      <Trophy className="w-5 h-5 text-primary" /> Match Won
-                    </Label>
-                    <Checkbox id="match-won" checked={stats.matchWon === 1} onCheckedChange={(c) => setStats(s => ({...s, matchWon: c ? 1 : 0}))} className="h-6 w-6 border-white/20 data-[state=checked]:bg-primary data-[state=checked]:border-primary" />
-                  </div>
-                  <p className="text-sm text-primary font-bold">+5.0 pts</p>
-                </div>
               </div>
             </Card>
           </div>
