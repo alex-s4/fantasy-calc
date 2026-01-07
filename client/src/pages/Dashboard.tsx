@@ -101,7 +101,7 @@ export default function Dashboard() {
           <div className="flex flex-col gap-4">
             <div>
               <h1 className="text-4xl md:text-5xl font-extrabold tracking-tight text-white font-display uppercase italic">
-                NBA<span className="text-primary ml-2">Calc</span>
+                GT FANTASY<span className="text-primary ml-2">CALC</span>
               </h1>
               <p className="mt-2 text-muted-foreground text-lg">
                 Basketball PrizePicks scoring calculator
