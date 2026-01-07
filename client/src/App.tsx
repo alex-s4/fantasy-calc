@@ -6,6 +6,7 @@ import { TooltipProvider } from "@/components/ui/tooltip";
 import Dashboard from "@/pages/Dashboard";
 import BaseballPage from "@/pages/BaseballPage";
 import FootballPage from "@/pages/FootballPage";
+import TennisPage from "@/pages/TennisPage";
 import MMAPage from "@/pages/MMAPage";
 import BoxingPage from "@/pages/BoxingPage";
 import TimeConverterPage from "@/pages/TimeConverterPage";
@@ -17,6 +18,7 @@ function Router() {
       <Route path="/" component={Dashboard} />
       <Route path="/baseball" component={BaseballPage} />
       <Route path="/football" component={FootballPage} />
+      <Route path="/tennis" component={TennisPage} />
       <Route path="/mma" component={MMAPage} />
       <Route path="/boxing" component={BoxingPage} />
       <Route path="/time-converter" component={TimeConverterPage} />

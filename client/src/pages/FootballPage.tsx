@@ -129,6 +129,14 @@ export default function FootballPage() {
                   Football
                 </Button>
               </Link>
+              <Link href="/tennis">
+                <Button
+                  variant="ghost"
+                  className="text-muted-foreground hover:text-white"
+                >
+                  Tennis
+                </Button>
+              </Link>
               <Link href="/mma">
                 <Button
                   variant="ghost"
