@@ -206,7 +206,7 @@ export default function TimeConverterPage() {
           </div>
         </header>
 
-        <div className="grid grid-cols-1 lg:grid-cols-2 gap-8">
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
           <Card className="glass-panel p-8 space-y-8">
             <div className="flex items-center justify-between gap-3">
               <div className="flex items-center gap-3">
