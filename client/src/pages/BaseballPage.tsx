@@ -72,7 +72,10 @@ export default function BaseballPage() {
   };
 
   const calculatePitcherScore = () => {
-    const outs = pitcherStats.inningsPitched * 3;
+    const fullInnings = Math.floor(pitcherStats.inningsPitched);
+    const fractionalInnings = Math.round((pitcherStats.inningsPitched - fullInnings) * 10);
+    const outs = (fullInnings * 3) + fractionalInnings;
+    
     const isQualityStart = outs >= 18 && pitcherStats.earnedRun <= 3;
     const baseScore = (pitcherStats.win * PITCHER_RULES.win) +
                      (pitcherStats.strikeout * PITCHER_RULES.strikeout) +
@@ -96,7 +99,9 @@ export default function BaseballPage() {
         if (key === 'inningsPitched') {
           label = 'Out';
           multiplier = 1; // 1 Out = 1 pt
-          value = val * 3; // Convert IP to Outs for breakdown
+          const fullInnings = Math.floor(val);
+          const fractionalInnings = Math.round((val - fullInnings) * 10);
+          value = (fullInnings * 3) + fractionalInnings;
         }
 
         const pointsLabel = Math.abs(multiplier) === 1 ? 'pt' : 'pts';
@@ -240,11 +245,21 @@ export default function BaseballPage() {
                           Quality Start
                         </div>
                         <div className={`px-2 py-0.5 rounded text-[10px] font-bold uppercase tracking-wider ${
-                          (pitcherStats.inningsPitched * 3 >= 18 && pitcherStats.earnedRun <= 3) 
+                          (() => {
+                            const fullInnings = Math.floor(pitcherStats.inningsPitched);
+                            const fractionalInnings = Math.round((pitcherStats.inningsPitched - fullInnings) * 10);
+                            const outs = (fullInnings * 3) + fractionalInnings;
+                            return outs >= 18 && pitcherStats.earnedRun <= 3;
+                          })() 
                             ? "bg-primary/20 text-primary border border-primary/20" 
                             : "bg-white/5 text-muted-foreground border border-white/10"
                         }`}>
-                          {(pitcherStats.inningsPitched * 3 >= 18 && pitcherStats.earnedRun <= 3) ? "Active" : "Auto"}
+                          {(() => {
+                            const fullInnings = Math.floor(pitcherStats.inningsPitched);
+                            const fractionalInnings = Math.round((pitcherStats.inningsPitched - fullInnings) * 10);
+                            const outs = (fullInnings * 3) + fractionalInnings;
+                            return outs >= 18 && pitcherStats.earnedRun <= 3;
+                          })() ? "Active" : "Auto"}
                         </div>
                       </div>
                       <p className="text-xs text-muted-foreground">Auto-calculates at 6+ IP & ≤3 ER</p>
@@ -299,11 +314,16 @@ export default function BaseballPage() {
                       <ScoreBreakdown 
                         stats={mode === 'hitter' 
                           ? hitterStats 
-                          : {
-                              ...pitcherStats,
-                              inningsPitched: pitcherStats.inningsPitched * 3, // Convert to outs for the breakdown display
-                              qualityStart: (pitcherStats.inningsPitched * 3 >= 18 && pitcherStats.earnedRun <= 3) ? 1 : 0
-                            }
+                          : (() => {
+                              const fullInnings = Math.floor(pitcherStats.inningsPitched);
+                              const fractionalInnings = Math.round((pitcherStats.inningsPitched - fullInnings) * 10);
+                              const outs = (fullInnings * 3) + fractionalInnings;
+                              return {
+                                ...pitcherStats,
+                                inningsPitched: outs, // Convert to outs for the breakdown display
+                                qualityStart: (outs >= 18 && pitcherStats.earnedRun <= 3) ? 1 : 0
+                              };
+                            })()
                         } 
                         rules={mode === 'hitter' 
                           ? HITTER_RULES 
