@@ -1,4 +1,5 @@
 import { useState } from 'react';
+import { Link } from 'wouter';
 import { StatInput } from '@/components/StatInput';
 import { ScoreBreakdown } from '@/components/ScoreBreakdown';
 import { Button } from '@/components/ui/button';
@@ -97,13 +98,27 @@ export default function Dashboard() {
         
         {/* Header */}
         <header className="flex flex-col md:flex-row md:items-center justify-between gap-6 pb-8 border-b border-white/10">
-          <div>
-            <h1 className="text-4xl md:text-5xl font-extrabold tracking-tight text-white font-display">
-              Fantasy<span className="text-primary">Calc</span>
-            </h1>
-            <p className="mt-2 text-muted-foreground text-lg">
-              NBA PrizePicks scoring calculator & analytics
-            </p>
+          <div className="flex flex-col gap-4">
+            <div>
+              <h1 className="text-4xl md:text-5xl font-extrabold tracking-tight text-white font-display uppercase italic">
+                NBA<span className="text-primary ml-2">Calc</span>
+              </h1>
+              <p className="mt-2 text-muted-foreground text-lg">
+                Basketball PrizePicks scoring calculator
+              </p>
+            </div>
+            <div className="flex gap-2">
+              <Link href="/">
+                <Button variant="secondary" className="bg-primary text-white hover:bg-primary/90">
+                  Basketball
+                </Button>
+              </Link>
+              <Link href="/baseball">
+                <Button variant="ghost" className="text-muted-foreground hover:text-white">
+                  Baseball
+                </Button>
+              </Link>
+            </div>
           </div>
           
           <div className="flex items-center gap-4 bg-white/5 p-4 rounded-2xl border border-white/10 backdrop-blur-sm">
