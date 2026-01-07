@@ -73,9 +73,10 @@ export default function BaseballPage() {
 
   const calculatePitcherScore = () => {
     const isQualityStart = pitcherStats.outRecorded >= 18 && pitcherStats.earnedRun <= 3;
-    const baseScore = Object.entries(pitcherStats).reduce((acc, [key, val]) => {
-      return acc + (val * PITCHER_RULES[key as keyof typeof PITCHER_RULES]);
-    }, 0);
+    const baseScore = (pitcherStats.win * PITCHER_RULES.win) +
+                     (pitcherStats.strikeout * PITCHER_RULES.strikeout) +
+                     (pitcherStats.outRecorded * PITCHER_RULES.outRecorded) +
+                     (pitcherStats.earnedRun * PITCHER_RULES.earnedRun);
     return baseScore + (isQualityStart ? PITCHER_RULES.qualityStart : 0);
   };
 
@@ -231,7 +232,7 @@ export default function BaseballPage() {
                           {(pitcherStats.outRecorded >= 18 && pitcherStats.earnedRun <= 3) ? "Active" : "Auto"}
                         </div>
                       </div>
-                      <p className="text-xs text-muted-foreground">Auto-calculates at 6+ IP & ≤3 ER</p>
+                      <p className="text-xs text-muted-foreground">Auto-calculates at 18+ Outs & ≤3 ER</p>
                     </div>
 
                     <StatInput label="Strikeout" multiplier={PITCHER_RULES.strikeout} value={pitcherStats.strikeout} onChangeValue={(v) => setPitcherStats(s => ({...s, strikeout: v}))} icon={<Zap className="w-4 h-4" />} />
