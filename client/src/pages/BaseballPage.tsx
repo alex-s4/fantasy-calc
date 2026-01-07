@@ -59,7 +59,6 @@ export default function BaseballPage() {
 
   const [pitcherStats, setPitcherStats] = useState({
     win: 0,
-    qualityStart: 0,
     strikeout: 0,
     outRecorded: 0,
     earnedRun: 0,
@@ -73,9 +72,11 @@ export default function BaseballPage() {
   };
 
   const calculatePitcherScore = () => {
-    return Object.entries(pitcherStats).reduce((acc, [key, val]) => {
+    const isQualityStart = pitcherStats.outRecorded >= 18 && pitcherStats.earnedRun <= 3;
+    const baseScore = Object.entries(pitcherStats).reduce((acc, [key, val]) => {
       return acc + (val * PITCHER_RULES[key as keyof typeof PITCHER_RULES]);
     }, 0);
+    return baseScore + (isQualityStart ? PITCHER_RULES.qualityStart : 0);
   };
 
   const currentScore = mode === 'hitter' ? calculateHitterScore() : calculatePitcherScore();
@@ -84,13 +85,25 @@ export default function BaseballPage() {
     const rules = mode === 'hitter' ? HITTER_RULES : PITCHER_RULES;
     const stats = mode === 'hitter' ? hitterStats : pitcherStats;
     
-    const lines = Object.entries(stats)
+    let lines = Object.entries(stats)
       .map(([key, val]) => {
         const label = key.replace(/([A-Z])/g, ' $1').replace(/^./, str => str.toUpperCase());
         const multiplier = rules[key as keyof typeof rules];
         const pointsLabel = Math.abs(multiplier) === 1 ? 'pt' : 'pts';
         return { label, multiplier, value: val, pointsLabel };
       });
+
+    if (mode === 'pitcher') {
+      const isQualityStart = pitcherStats.outRecorded >= 18 && pitcherStats.earnedRun <= 3;
+      if (isQualityStart || !hideZeros) {
+        lines.push({ 
+          label: 'Quality Start', 
+          multiplier: PITCHER_RULES.qualityStart, 
+          value: isQualityStart ? 1 : 0, 
+          pointsLabel: 'pts' 
+        });
+      }
+    }
 
     const displayLines = hideZeros ? lines.filter(l => l.value !== 0) : lines;
 
@@ -188,36 +201,37 @@ export default function BaseballPage() {
 
                 <TabsContent value="pitcher" className="mt-0">
                   <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-                    <div className="flex flex-col space-y-2 p-4 bg-white/5 rounded-xl border border-white/10 h-full justify-center">
+                    <div className="flex flex-col space-y-3 p-5 bg-white/5 rounded-xl border border-white/10 h-full justify-center">
                       <div className="flex items-center justify-between">
-                        <Label htmlFor="win-checkbox" className="text-sm font-medium text-muted-foreground flex items-center gap-2">
-                          <Trophy className="w-4 h-4" />
+                        <Label htmlFor="win-checkbox" className="text-base font-bold text-white flex items-center gap-2 cursor-pointer">
+                          <Trophy className="w-5 h-5 text-primary" />
                           Win
                         </Label>
                         <Checkbox 
                           id="win-checkbox" 
                           checked={pitcherStats.win === 1}
                           onCheckedChange={(checked) => setPitcherStats(s => ({...s, win: checked ? 1 : 0}))}
-                          className="border-white/20 data-[state=checked]:bg-primary data-[state=checked]:border-primary"
+                          className="h-6 w-6 border-white/20 data-[state=checked]:bg-primary data-[state=checked]:border-primary"
                         />
                       </div>
-                      <p className="text-xs text-primary font-medium">+6.0 pts</p>
+                      <p className="text-sm text-primary font-bold">+6.0 pts</p>
                     </div>
 
-                    <div className="flex flex-col space-y-2 p-4 bg-white/5 rounded-xl border border-white/10 h-full justify-center">
+                    <div className="flex flex-col space-y-2 p-4 bg-white/5 rounded-xl border border-white/10 h-full justify-center opacity-75 grayscale-[0.5]">
                       <div className="flex items-center justify-between">
-                        <Label htmlFor="qs-checkbox" className="text-sm font-medium text-muted-foreground flex items-center gap-2">
+                        <div className="text-sm font-medium text-muted-foreground flex items-center gap-2">
                           <Star className="w-4 h-4" />
                           Quality Start
-                        </Label>
-                        <Checkbox 
-                          id="qs-checkbox" 
-                          checked={pitcherStats.qualityStart === 1}
-                          onCheckedChange={(checked) => setPitcherStats(s => ({...s, qualityStart: checked ? 1 : 0}))}
-                          className="border-white/20 data-[state=checked]:bg-primary data-[state=checked]:border-primary"
-                        />
+                        </div>
+                        <div className={`px-2 py-0.5 rounded text-[10px] font-bold uppercase tracking-wider ${
+                          (pitcherStats.outRecorded >= 18 && pitcherStats.earnedRun <= 3) 
+                            ? "bg-primary/20 text-primary border border-primary/20" 
+                            : "bg-white/5 text-muted-foreground border border-white/10"
+                        }`}>
+                          {(pitcherStats.outRecorded >= 18 && pitcherStats.earnedRun <= 3) ? "Active" : "Auto"}
+                        </div>
                       </div>
-                      <p className="text-xs text-primary font-medium">+4.0 pts</p>
+                      <p className="text-xs text-muted-foreground">Auto-calculates at 6+ IP & ≤3 ER</p>
                     </div>
 
                     <StatInput label="Strikeout" multiplier={PITCHER_RULES.strikeout} value={pitcherStats.strikeout} onChangeValue={(v) => setPitcherStats(s => ({...s, strikeout: v}))} icon={<Zap className="w-4 h-4" />} />
@@ -267,7 +281,13 @@ export default function BaseballPage() {
                   <div className="h-[300px]">
                     {currentScore !== 0 ? (
                       <ScoreBreakdown 
-                        stats={mode === 'hitter' ? hitterStats : pitcherStats} 
+                        stats={mode === 'hitter' 
+                          ? hitterStats 
+                          : {
+                              ...pitcherStats,
+                              qualityStart: (pitcherStats.outRecorded >= 18 && pitcherStats.earnedRun <= 3) ? 1 : 0
+                            }
+                        } 
                         rules={mode === 'hitter' ? HITTER_RULES : PITCHER_RULES} 
                       />
                     ) : (
