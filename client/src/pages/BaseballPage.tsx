@@ -85,7 +85,7 @@ export default function BaseballPage() {
     const rules = mode === 'hitter' ? HITTER_RULES : PITCHER_RULES;
     const stats = mode === 'hitter' ? hitterStats : pitcherStats;
     
-    let lines = Object.entries(stats)
+    let lines: { label: string; multiplier: number; value: number; pointsLabel: string }[] = Object.entries(stats)
       .map(([key, val]) => {
         const label = key.replace(/([A-Z])/g, ' $1').replace(/^./, str => str.toUpperCase());
         const multiplier = rules[key as keyof typeof rules];
