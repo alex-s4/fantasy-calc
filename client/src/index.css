@@ -19,8 +19,8 @@
   --popover: 240 10% 6%;
   --popover-foreground: 0 0% 98%;
 
-  /* Electric Orange Accent */
-  --primary: 25 95% 53%;
+  /* Purple Accent (#8000ff) */
+  --primary: 270 100% 50%;
   --primary-foreground: 0 0% 100%;
 
   --secondary: 240 6% 12%;
@@ -29,7 +29,7 @@
   --muted: 240 6% 12%;
   --muted-foreground: 240 5% 65%;
 
-  --accent: 25 95% 53%;
+  --accent: 270 100% 50%;
   --accent-foreground: 0 0% 100%;
 
   --destructive: 0 62.8% 30.6%;
@@ -37,7 +37,7 @@
 
   --border: 240 6% 12%;
   --input: 240 6% 12%;
-  --ring: 25 95% 53%;
+  --ring: 270 100% 50%;
 }
 
 @layer base {
@@ -59,7 +59,7 @@
 }
 
 .glow-text {
-  text-shadow: 0 0 20px rgba(249, 115, 22, 0.5);
+  text-shadow: 0 0 20px rgba(128, 0, 255, 0.5);
 }
 
 .input-group {
