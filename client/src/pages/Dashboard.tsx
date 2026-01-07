@@ -46,6 +46,28 @@ export default function Dashboard() {
     turnovers: 0,
   });
 
+  const generateBreakdownText = () => {
+    const lines = [
+      `${stats.points} Points (${SCORING_RULES.points} pt) = ${(stats.points * SCORING_RULES.points).toFixed(1)}`,
+      `${stats.rebounds} Rebounds (${SCORING_RULES.rebounds} pts) = ${(stats.rebounds * SCORING_RULES.rebounds).toFixed(1)}`,
+      `${stats.assists} Assists (${SCORING_RULES.assists} pts) = ${(stats.assists * SCORING_RULES.assists).toFixed(1)}`,
+      `${stats.blocks} Blocks (${SCORING_RULES.blocks} pts) = ${(stats.blocks * SCORING_RULES.blocks).toFixed(1)}`,
+      `${stats.steals} Steals (${SCORING_RULES.steals} pts) = ${(stats.steals * SCORING_RULES.steals).toFixed(1)}`,
+      `${stats.turnovers} Turnovers (${SCORING_RULES.turnovers} pts) = ${(stats.turnovers * SCORING_RULES.turnovers).toFixed(1)}`,
+      '',
+      `Total Fantasy Score = ${calculateScore().toFixed(1)}`
+    ];
+    return lines.join('\n');
+  };
+
+  const copyToClipboard = () => {
+    navigator.clipboard.writeText(generateBreakdownText());
+    toast({
+      title: "Copied!",
+      description: "Breakdown copied to clipboard.",
+    });
+  };
+
   const calculateScore = () => {
     return (
       (stats.points * SCORING_RULES.points) +
@@ -261,26 +283,46 @@ export default function Dashboard() {
             </div>
           </div>
 
-          {/* Right Sidebar - Visualization */}
+            {/* Right Sidebar - Visualization */}
           <div className="space-y-6">
-            <Card className="glass-panel p-6 sticky top-6 h-[500px]">
-              <h3 className="text-lg font-bold text-white mb-6 flex items-center gap-2">
+            <Card className="glass-panel p-6 sticky top-6">
+              <h3 className="text-lg font-bold text-white mb-4 flex items-center gap-2">
                 <Activity className="w-5 h-5 text-primary" />
                 Score Breakdown
               </h3>
-              <div className="h-[400px]">
-                {currentScore > 0 ? (
-                  <ScoreBreakdown stats={stats} />
-                ) : (
-                  <div className="h-full flex flex-col items-center justify-center text-center p-6 space-y-4 opacity-50">
-                    <div className="p-4 rounded-full bg-white/5">
-                      <Dribbble className="w-8 h-8 text-muted-foreground" />
+              
+              <div className="space-y-4">
+                <div className="relative">
+                  <textarea
+                    readOnly
+                    value={generateBreakdownText()}
+                    className="w-full h-48 bg-black/40 border border-white/10 rounded-xl p-4 font-mono text-sm text-muted-foreground resize-none focus:outline-none"
+                  />
+                  <Button
+                    size="sm"
+                    variant="secondary"
+                    onClick={copyToClipboard}
+                    className="absolute top-2 right-2 h-8 px-3 text-xs"
+                  >
+                    <Share2 className="w-3 h-3 mr-2" />
+                    Copy
+                  </Button>
+                </div>
+
+                <div className="h-[300px]">
+                  {currentScore > 0 ? (
+                    <ScoreBreakdown stats={stats} />
+                  ) : (
+                    <div className="h-full flex flex-col items-center justify-center text-center p-6 space-y-4 opacity-50">
+                      <div className="p-4 rounded-full bg-white/5">
+                        <Dribbble className="w-8 h-8 text-muted-foreground" />
+                      </div>
+                      <p className="text-sm text-muted-foreground">
+                        Enter stats to see visualization breakdown
+                      </p>
                     </div>
-                    <p className="text-sm text-muted-foreground">
-                      Enter stats to see visualization breakdown
-                    </p>
-                  </div>
-                )}
+                  )}
+                </div>
               </div>
             </Card>
 
