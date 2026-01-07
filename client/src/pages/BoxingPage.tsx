@@ -13,7 +13,8 @@ import {
   Zap,
   Target,
   Shield,
-  Sword
+  Sword,
+  RotateCcw
 } from 'lucide-react';
 import { useToast } from '@/hooks/use-toast';
 
@@ -116,9 +117,30 @@ export default function BoxingPage() {
         <div className="grid grid-cols-1 lg:grid-cols-3 gap-8">
           <div className="lg:col-span-2 space-y-6">
             <Card className="glass-panel p-6">
-              <h2 className="text-2xl font-bold text-white uppercase italic mb-8 flex items-center gap-3">
-                <Shield className="w-6 h-6 text-primary" /> Boxing Stats
-              </h2>
+              <div className="flex items-center justify-between mb-8 gap-3">
+                <div className="flex items-center gap-3">
+                  <Shield className="w-6 h-6 text-primary" />
+                  <h2 className="text-2xl font-bold text-white uppercase italic">
+                    Boxing Stats
+                  </h2>
+                </div>
+                <Button
+                  variant="outline"
+                  size="sm"
+                  onClick={() => {
+                    setStats({
+                      punchesLanded: 0,
+                      knockdowns: 0,
+                      knockedDown: 0,
+                    });
+                    setConclusion("none");
+                  }}
+                  className="h-8 border-white/10 hover:bg-white/5"
+                >
+                  <RotateCcw className="w-3 h-3 mr-2" />
+                  Clear
+                </Button>
+              </div>
               <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
                 <StatInput label="Punches Landed" multiplier={0.2} value={stats.punchesLanded} onChangeValue={(v) => setStats(s => ({...s, punchesLanded: v}))} icon={<Zap className="w-4 h-4" />} />
                 <StatInput label="Knockdowns" multiplier={12} value={stats.knockdowns} onChangeValue={(v) => setStats(s => ({...s, knockdowns: v}))} icon={<Zap className="w-4 h-4" />} />

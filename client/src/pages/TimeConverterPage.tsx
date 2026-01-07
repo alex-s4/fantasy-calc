@@ -4,7 +4,7 @@ import { Button } from "@/components/ui/button";
 import { Card } from "@/components/ui/card";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
-import { Trophy, Clock, ArrowRightLeft, Copy, Share2 } from "lucide-react";
+import { Trophy, Clock, ArrowRightLeft, Copy, Share2, RotateCcw } from "lucide-react";
 import { useToast } from "@/hooks/use-toast";
 
 export default function TimeConverterPage() {
@@ -91,11 +91,22 @@ export default function TimeConverterPage() {
 
         <div className="max-w-xl mx-auto">
           <Card className="glass-panel p-8 space-y-8">
-            <div className="flex items-center gap-3">
-              <ArrowRightLeft className="w-6 h-6 text-primary" />
-              <h2 className="text-2xl font-bold text-white uppercase italic">
-                Time to Decimal
-              </h2>
+            <div className="flex items-center justify-between gap-3">
+              <div className="flex items-center gap-3">
+                <ArrowRightLeft className="w-6 h-6 text-primary" />
+                <h2 className="text-2xl font-bold text-white uppercase italic">
+                  Time to Decimal
+                </h2>
+              </div>
+              <Button
+                variant="outline"
+                size="sm"
+                onClick={() => setTime("")}
+                className="h-8 border-white/10 hover:bg-white/5"
+              >
+                <RotateCcw className="w-3 h-3 mr-2" />
+                Clear
+              </Button>
             </div>
 
             <div className="space-y-6">

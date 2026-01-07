@@ -18,6 +18,7 @@ import {
   ShieldAlert,
   Grab,
   Activity,
+  RotateCcw,
 } from "lucide-react";
 import { motion, AnimatePresence } from "framer-motion";
 import { useToast } from "@/hooks/use-toast";
@@ -214,9 +215,29 @@ export default function Dashboard() {
           {/* Main Calculator */}
           <div className="lg:col-span-2 space-y-6">
             <Card className="glass-panel p-6 md:p-8">
-              <div className="flex items-center gap-3 mb-8">
-                <Activity className="w-6 h-6 text-primary" />
-                <h2 className="text-2xl font-bold text-white">Stat Entry</h2>
+              <div className="flex items-center justify-between mb-8">
+                <div className="flex items-center gap-3">
+                  <Activity className="w-6 h-6 text-primary" />
+                  <h2 className="text-2xl font-bold text-white">Stat Entry</h2>
+                </div>
+                <Button
+                  variant="outline"
+                  size="sm"
+                  onClick={() =>
+                    setStats({
+                      points: 0,
+                      rebounds: 0,
+                      assists: 0,
+                      blocks: 0,
+                      steals: 0,
+                      turnovers: 0,
+                    })
+                  }
+                  className="h-8 border-white/10 hover:bg-white/5"
+                >
+                  <RotateCcw className="w-3 h-3 mr-2" />
+                  Clear
+                </Button>
               </div>
 
               <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 mb-8">

@@ -216,10 +216,39 @@ export default function BaseballPage() {
           <div className="grid grid-cols-1 lg:grid-cols-3 gap-8">
             <div className="lg:col-span-2 space-y-6">
               <Card className="glass-panel p-6 md:p-8">
-                <div className="flex items-center gap-3 mb-8">
+              <div className="flex items-center justify-between mb-8 gap-3">
+                <div className="flex items-center gap-3">
                   <Activity className="w-6 h-6 text-primary" />
                   <h2 className="text-2xl font-bold text-white uppercase italic">{mode} Stat Entry</h2>
                 </div>
+                <Button
+                  variant="outline"
+                  size="sm"
+                  onClick={() => {
+                    setHitterStats({
+                      single: 0,
+                      double: 0,
+                      triple: 0,
+                      homeRun: 0,
+                      runScored: 0,
+                      rbi: 0,
+                      walk: 0,
+                      hbp: 0,
+                      stolenBase: 0,
+                    });
+                    setPitcherStats({
+                      win: 0,
+                      strikeout: 0,
+                      inningsPitched: 0,
+                      earnedRun: 0,
+                    });
+                  }}
+                  className="h-8 border-white/10 hover:bg-white/5"
+                >
+                  <RotateCcw className="w-3 h-3 mr-2" />
+                  Clear
+                </Button>
+              </div>
 
                 <TabsContent value="hitter" className="mt-0">
                   <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">

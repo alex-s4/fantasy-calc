@@ -174,11 +174,35 @@ export default function FootballPage() {
         <div className="grid grid-cols-1 lg:grid-cols-3 gap-8">
           <div className="lg:col-span-2 space-y-6">
             <Card className="glass-panel p-6 md:p-8">
-              <div className="flex items-center gap-3 mb-8">
-                <Activity className="w-6 h-6 text-primary" />
-                <h2 className="text-2xl font-bold text-white uppercase italic">
-                  Offensive Stat Entry
-                </h2>
+              <div className="flex items-center justify-between mb-8 gap-3">
+                <div className="flex items-center gap-3">
+                  <Activity className="w-6 h-6 text-primary" />
+                  <h2 className="text-2xl font-bold text-white uppercase italic">
+                    Offensive Stat Entry
+                  </h2>
+                </div>
+                <Button
+                  variant="outline"
+                  size="sm"
+                  onClick={() =>
+                    setStats({
+                      passingYards: 0,
+                      passingTouchdowns: 0,
+                      passingInterceptions: 0,
+                      rushingYards: 0,
+                      rushingTouchdowns: 0,
+                      receptions: 0,
+                      receivingYards: 0,
+                      receivingTouchdowns: 0,
+                      fumblesLost: 0,
+                      twoPointConversions: 0,
+                    })
+                  }
+                  className="h-8 border-white/10 hover:bg-white/5"
+                >
+                  <RotateCcw className="w-3 h-3 mr-2" />
+                  Clear
+                </Button>
               </div>
 
               <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
