@@ -13,7 +13,7 @@ import {
   Zap,
   Target,
   RotateCcw,
-  CircleDot
+  CircleDot,
 } from "lucide-react";
 import { useToast } from "@/hooks/use-toast";
 
@@ -23,7 +23,7 @@ const TENNIS_RULES = {
   gameWon: 1,
   gameLost: -1,
   setWon: 3,
-  setLost: -3
+  setLost: -3,
 };
 
 export default function TennisPage() {
@@ -35,13 +35,13 @@ export default function TennisPage() {
     gameWon: 0,
     gameLost: 0,
     setWon: 0,
-    setLost: 0
+    setLost: 0,
   });
 
   const calculateScore = () => {
     const baseScore = 10; // PrizePicks tennis baseline
     const performanceScore = Object.entries(stats).reduce((acc, [key, val]) => {
-      return acc + (val * TENNIS_RULES[key as keyof typeof TENNIS_RULES]);
+      return acc + val * TENNIS_RULES[key as keyof typeof TENNIS_RULES];
     }, 0);
     return baseScore + performanceScore;
   };
@@ -50,21 +50,23 @@ export default function TennisPage() {
 
   const generateBreakdownText = () => {
     const lines = [
-      { label: "Starting Baseline", multiplier: 1, value: 10, pointsLabel: "pts" }
+      { label: "Match Played", multiplier: 10, value: 1, pointsLabel: "pts" },
     ];
 
     Object.entries(stats).forEach(([key, val]) => {
-      const label = key.replace(/([A-Z])/g, ' $1').replace(/^./, s => s.toUpperCase());
+      const label = key
+        .replace(/([A-Z])/g, " $1")
+        .replace(/^./, (s) => s.toUpperCase());
       const multiplier = TENNIS_RULES[key as keyof typeof TENNIS_RULES];
       const pointsLabel = Math.abs(multiplier) === 1 ? "pt" : "pts";
       lines.push({ label, multiplier, value: val, pointsLabel });
     });
 
-    const displayLines = hideZeros ? lines.filter(l => l.value !== 0) : lines;
-    const formattedLines = displayLines.map(l => 
-      l.label === "Starting Baseline" 
+    const displayLines = hideZeros ? lines.filter((l) => l.value !== 0) : lines;
+    const formattedLines = displayLines.map((l) =>
+      l.label === "Starting Baseline"
         ? `${l.label} = ${l.value.toFixed(1)} pts`
-        : `${l.value} ${l.label} (${l.multiplier} ${l.pointsLabel}) = ${(l.value * l.multiplier).toFixed(2)}`
+        : `${l.value} ${l.label} (${l.multiplier} ${l.pointsLabel}) = ${(l.value * l.multiplier).toFixed(2)}`,
     );
 
     formattedLines.push("", `Total Fantasy Score = ${currentScore.toFixed(2)}`);
@@ -113,8 +115,12 @@ export default function TennisPage() {
           <div className="flex items-center gap-4 bg-white/5 p-4 rounded-2xl border border-white/10">
             <Trophy className="w-8 h-8 text-primary" />
             <div>
-              <p className="text-sm text-muted-foreground uppercase tracking-wider">Current Score</p>
-              <div className="text-3xl font-bold font-mono text-white glow-text">{currentScore.toFixed(2)}</div>
+              <p className="text-sm text-muted-foreground uppercase tracking-wider">
+                Current Score
+              </p>
+              <div className="text-3xl font-bold font-mono text-white glow-text">
+                {currentScore.toFixed(2)}
+              </div>
             </div>
           </div>
         </header>
@@ -125,22 +131,79 @@ export default function TennisPage() {
               <div className="flex items-center justify-between mb-8">
                 <div className="flex items-center gap-3">
                   <CircleDot className="w-6 h-6 text-primary" />
-                  <h2 className="text-2xl font-bold text-white uppercase italic">Match Stats</h2>
+                  <h2 className="text-2xl font-bold text-white uppercase italic">
+                    Match Stats
+                  </h2>
                 </div>
-                <Button variant="outline" size="sm" onClick={() => setStats({
-                  ace: 0, doubleFault: 0, gameWon: 0, gameLost: 0, setWon: 0, setLost: 0
-                })} className="h-8 border-white/10 hover:bg-white/5">
+                <Button
+                  variant="outline"
+                  size="sm"
+                  onClick={() =>
+                    setStats({
+                      ace: 0,
+                      doubleFault: 0,
+                      gameWon: 0,
+                      gameLost: 0,
+                      setWon: 0,
+                      setLost: 0,
+                    })
+                  }
+                  className="h-8 border-white/10 hover:bg-white/5"
+                >
                   <RotateCcw className="w-3 h-3 mr-2" /> Clear
                 </Button>
               </div>
 
               <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-                <StatInput label="Aces" multiplier={0.5} value={stats.ace} onChangeValue={(v) => setStats(s => ({...s, ace: v}))} icon={<Zap className="w-4 h-4" />} />
-                <StatInput label="Double Faults" multiplier={-0.5} value={stats.doubleFault} onChangeValue={(v) => setStats(s => ({...s, doubleFault: v}))} icon={<Activity className="w-4 h-4" />} className="[&_input]:text-red-400 [&_label]:text-red-400/80" />
-                <StatInput label="Games Won" multiplier={1} value={stats.gameWon} onChangeValue={(v) => setStats(s => ({...s, gameWon: v}))} icon={<Target className="w-4 h-4" />} />
-                <StatInput label="Games Lost" multiplier={-1} value={stats.gameLost} onChangeValue={(v) => setStats(s => ({...s, gameLost: v}))} icon={<Activity className="w-4 h-4" />} className="[&_input]:text-red-400 [&_label]:text-red-400/80" />
-                <StatInput label="Sets Won" multiplier={3} value={stats.setWon} onChangeValue={(v) => setStats(s => ({...s, setWon: v}))} icon={<Zap className="w-4 h-4" />} />
-                <StatInput label="Sets Lost" multiplier={-3} value={stats.setLost} onChangeValue={(v) => setStats(s => ({...s, setLost: v}))} icon={<Activity className="w-4 h-4" />} className="[&_input]:text-red-400 [&_label]:text-red-400/80" />
+                <StatInput
+                  label="Aces"
+                  multiplier={0.5}
+                  value={stats.ace}
+                  onChangeValue={(v) => setStats((s) => ({ ...s, ace: v }))}
+                  icon={<Zap className="w-4 h-4" />}
+                />
+                <StatInput
+                  label="Double Faults"
+                  multiplier={-0.5}
+                  value={stats.doubleFault}
+                  onChangeValue={(v) =>
+                    setStats((s) => ({ ...s, doubleFault: v }))
+                  }
+                  icon={<Activity className="w-4 h-4" />}
+                  className="[&_input]:text-red-400 [&_label]:text-red-400/80"
+                />
+                <StatInput
+                  label="Games Won"
+                  multiplier={1}
+                  value={stats.gameWon}
+                  onChangeValue={(v) => setStats((s) => ({ ...s, gameWon: v }))}
+                  icon={<Target className="w-4 h-4" />}
+                />
+                <StatInput
+                  label="Games Lost"
+                  multiplier={-1}
+                  value={stats.gameLost}
+                  onChangeValue={(v) =>
+                    setStats((s) => ({ ...s, gameLost: v }))
+                  }
+                  icon={<Activity className="w-4 h-4" />}
+                  className="[&_input]:text-red-400 [&_label]:text-red-400/80"
+                />
+                <StatInput
+                  label="Sets Won"
+                  multiplier={3}
+                  value={stats.setWon}
+                  onChangeValue={(v) => setStats((s) => ({ ...s, setWon: v }))}
+                  icon={<Zap className="w-4 h-4" />}
+                />
+                <StatInput
+                  label="Sets Lost"
+                  multiplier={-3}
+                  value={stats.setLost}
+                  onChangeValue={(v) => setStats((s) => ({ ...s, setLost: v }))}
+                  icon={<Activity className="w-4 h-4" />}
+                  className="[&_input]:text-red-400 [&_label]:text-red-400/80"
+                />
               </div>
             </Card>
           </div>
@@ -148,16 +211,36 @@ export default function TennisPage() {
           <div className="space-y-6">
             <Card className="glass-panel p-6">
               <div className="flex justify-between items-center mb-4">
-                <h3 className="font-bold text-white flex items-center gap-2"><Activity className="w-5 h-5 text-primary" /> Breakdown</h3>
+                <h3 className="font-bold text-white flex items-center gap-2">
+                  <Activity className="w-5 h-5 text-primary" /> Breakdown
+                </h3>
                 <div className="flex items-center gap-2">
-                  <Checkbox id="hide-zeros-tennis" checked={hideZeros} onCheckedChange={(v) => setHideZeros(!!v)} />
-                  <Label htmlFor="hide-zeros-tennis" className="text-xs text-muted-foreground">Hide 0s</Label>
+                  <Checkbox
+                    id="hide-zeros-tennis"
+                    checked={hideZeros}
+                    onCheckedChange={(v) => setHideZeros(!!v)}
+                  />
+                  <Label
+                    htmlFor="hide-zeros-tennis"
+                    className="text-xs text-muted-foreground"
+                  >
+                    Hide 0s
+                  </Label>
                 </div>
               </div>
-              <textarea readOnly value={generateBreakdownText()} className="w-full h-48 bg-black/40 border border-white/10 rounded-xl p-4 font-mono text-sm text-muted-foreground mb-4 focus:outline-none resize-none" />
-              <Button onClick={copyToClipboard} className="w-full"><Share2 className="w-4 h-4 mr-2" /> Copy Breakdown</Button>
+              <textarea
+                readOnly
+                value={generateBreakdownText()}
+                className="w-full h-48 bg-black/40 border border-white/10 rounded-xl p-4 font-mono text-sm text-muted-foreground mb-4 focus:outline-none resize-none"
+              />
+              <Button onClick={copyToClipboard} className="w-full">
+                <Share2 className="w-4 h-4 mr-2" /> Copy Breakdown
+              </Button>
               <div className="h-[250px] mt-6">
-                <ScoreBreakdown stats={{ baseline: 10, ...stats }} rules={{ baseline: 1, ...TENNIS_RULES }} />
+                <ScoreBreakdown
+                  stats={{ baseline: 10, ...stats }}
+                  rules={{ baseline: 1, ...TENNIS_RULES }}
+                />
               </div>
             </Card>
           </div>

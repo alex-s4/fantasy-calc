@@ -17,6 +17,8 @@ import { useToast } from "@/hooks/use-toast";
 export default function TimeConverterPage() {
   const { toast } = useToast();
   const [time, setTime] = useState("");
+  const [mmaRound, setMmaRound] = useState(1);
+  const [mmaTime, setMmaTime] = useState("");
 
   const calculateDecimal = () => {
     if (!time) return "0.00";
@@ -32,7 +34,20 @@ export default function TimeConverterPage() {
     return (minutes + decimalSeconds).toFixed(2);
   };
 
+  const calculateMmaDecimal = () => {
+    if (!mmaTime) return "0.00";
+    const [minutesStr, secondsStr] = mmaTime.includes(":") ? mmaTime.split(":") : [mmaTime, "0"];
+    const minutes = Number(minutesStr || 0);
+    const seconds = Number(secondsStr || 0);
+    if (isNaN(minutes) || isNaN(seconds)) return "0.00";
+    
+    const totalMinutes = (mmaRound - 1) * 5 + minutes;
+    const decimalSeconds = seconds / 60;
+    return (totalMinutes + decimalSeconds).toFixed(2);
+  };
+
   const decimalValue = calculateDecimal();
+  const mmaDecimalValue = calculateMmaDecimal();
 
   const generateBreakdownText = () => {
     if (!time) return "Total: 0:00 = 0 + (0/60) = 0.00";
@@ -47,11 +62,33 @@ export default function TimeConverterPage() {
     return `Total: ${minutes}:${seconds.toString().padStart(2, "0")} = ${minutes} + (${seconds}/60) = ${decimalVal}`;
   };
 
+  const generateMmaBreakdownText = () => {
+    if (!mmaTime) return "Fight Ended at 0:00 of Round 1\n\nTotal Fight Time = 0:00 = 0 + (0/60) = 0.00";
+    const [minutesStr, secondsStr] = mmaTime.includes(":") ? mmaTime.split(":") : [mmaTime, "0"];
+    const minutes = Number(minutesStr || 0);
+    const seconds = Number(secondsStr || 0);
+    if (isNaN(minutes) || isNaN(seconds)) return "Total: 0:00 = 0 + (0/60) = 0.00";
+
+    const totalMinutes = (mmaRound - 1) * 5 + minutes;
+    const decimalVal = (totalMinutes + seconds / 60).toFixed(1);
+    const totalTimeFormatted = `${totalMinutes}:${seconds.toString().padStart(2, "0")}`;
+    
+    return `Fight Ended at ${minutes}:${seconds.toString().padStart(2, "0")} of Round ${mmaRound}\n\nTotal Fight Time = ${totalTimeFormatted} = ${totalMinutes} + (${seconds}/60) = ${decimalVal}`;
+  };
+
   const copyToClipboard = () => {
     navigator.clipboard.writeText(generateBreakdownText());
     toast({
       title: "Copied!",
       description: "Breakdown copied to clipboard.",
+    });
+  };
+
+  const copyMmaToClipboard = () => {
+    navigator.clipboard.writeText(generateMmaBreakdownText());
+    toast({
+      title: "Copied!",
+      description: "MMA breakdown copied to clipboard.",
     });
   };
 
@@ -89,22 +126,37 @@ export default function TimeConverterPage() {
               </Link>
             </div>
           </div>
-          <div className="flex items-center gap-4 bg-white/5 p-4 rounded-2xl border border-white/10">
-            <div className="p-3 bg-primary/20 rounded-xl text-primary">
-              <Clock className="w-8 h-8 text-primary" />
+          <div className="flex flex-col gap-4">
+            <div className="flex items-center gap-4 bg-white/5 p-4 rounded-2xl border border-white/10">
+              <div className="p-3 bg-primary/20 rounded-xl text-primary">
+                <Clock className="w-8 h-8 text-primary" />
+              </div>
+              <div>
+                <p className="text-sm text-muted-foreground uppercase tracking-wider">
+                  Decimal Value
+                </p>
+                <div className="text-3xl font-bold font-mono text-white glow-text">
+                  {decimalValue}
+                </div>
+              </div>
             </div>
-            <div>
-              <p className="text-sm text-muted-foreground uppercase tracking-wider">
-                Decimal Value
-              </p>
-              <div className="text-3xl font-bold font-mono text-white glow-text">
-                {decimalValue}
+            <div className="flex items-center gap-4 bg-white/5 p-4 rounded-2xl border border-white/10">
+              <div className="p-3 bg-primary/20 rounded-xl text-primary">
+                <Trophy className="w-8 h-8 text-primary" />
+              </div>
+              <div>
+                <p className="text-sm text-muted-foreground uppercase tracking-wider">
+                  MMA Fight Time
+                </p>
+                <div className="text-3xl font-bold font-mono text-white glow-text">
+                  {mmaDecimalValue}
+                </div>
               </div>
             </div>
           </div>
         </header>
 
-        <div className="max-w-xl mx-auto">
+        <div className="grid grid-cols-1 lg:grid-cols-2 gap-8">
           <Card className="glass-panel p-8 space-y-8">
             <div className="flex items-center justify-between gap-3">
               <div className="flex items-center gap-3">
@@ -157,6 +209,86 @@ export default function TimeConverterPage() {
                 >
                   <Share2 className="w-5 h-5 mr-2" />
                   Copy Breakdown
+                </Button>
+              </div>
+            </div>
+          </Card>
+
+          <Card className="glass-panel p-8 space-y-8">
+            <div className="flex items-center justify-between gap-3">
+              <div className="flex items-center gap-3">
+                <Clock className="w-6 h-6 text-primary" />
+                <h2 className="text-2xl font-bold text-white uppercase italic">
+                  MMA Fight Time
+                </h2>
+              </div>
+              <Button
+                variant="outline"
+                size="sm"
+                onClick={() => {
+                  setMmaTime("");
+                  setMmaRound(1);
+                }}
+                className="h-8 border-white/10 hover:bg-white/5"
+              >
+                <RotateCcw className="w-3 h-3 mr-2" />
+                Clear
+              </Button>
+            </div>
+
+            <div className="space-y-6">
+              <div className="space-y-4">
+                <Label className="text-sm font-semibold text-muted-foreground uppercase tracking-wider">
+                  Select Round
+                </Label>
+                <div className="flex flex-wrap gap-3">
+                  {[1, 2, 3, 4, 5].map((round) => (
+                    <div key={round} className="flex items-center space-x-2">
+                      <input
+                        type="radio"
+                        id={`round-${round}`}
+                        name="mma-round"
+                        checked={mmaRound === round}
+                        onChange={() => setMmaRound(round)}
+                        className="w-4 h-4 border-white/20 text-primary focus:ring-primary bg-transparent"
+                      />
+                      <Label htmlFor={`round-${round}`} className="cursor-pointer font-bold">
+                        R{round}
+                      </Label>
+                    </div>
+                  ))}
+                </div>
+              </div>
+
+              <div className="space-y-2">
+                <Label
+                  htmlFor="mma-time-input"
+                  className="text-sm font-semibold text-muted-foreground uppercase tracking-wider"
+                >
+                  Time in Round (MM:SS)
+                </Label>
+                <Input
+                  id="mma-time-input"
+                  placeholder="mm:ss"
+                  value={mmaTime}
+                  onChange={(e) => setMmaTime(e.target.value)}
+                  className="bg-black/40 border-white/10 text-2xl h-16 text-center font-mono focus:border-primary"
+                />
+              </div>
+
+              <div className="space-y-4">
+                <textarea
+                  readOnly
+                  value={generateMmaBreakdownText()}
+                  className="w-full h-32 bg-black/40 border border-white/10 rounded-xl p-4 font-mono text-sm text-muted-foreground focus:outline-none resize-none"
+                />
+                <Button
+                  onClick={copyMmaToClipboard}
+                  size="lg"
+                  className="w-full text-lg h-14 bg-primary hover:bg-primary/90"
+                >
+                  <Share2 className="w-5 h-5 mr-2" />
+                  Copy MMA Breakdown
                 </Button>
               </div>
             </div>
