@@ -5,6 +5,8 @@ import { ScoreBreakdown } from '@/components/ScoreBreakdown';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
 import { Card } from '@/components/ui/card';
+import { Checkbox } from '@/components/ui/checkbox';
+import { Label } from '@/components/ui/label';
 import { 
   Trophy, 
   History, 
@@ -42,19 +44,26 @@ export default function Dashboard() {
     steals: 0,
     turnovers: 0,
   });
+  const [hideZeros, setHideZeros] = useState(false);
 
   const generateBreakdownText = () => {
     const lines = [
-      `${stats.points} Points (${SCORING_RULES.points} pt) = ${(stats.points * SCORING_RULES.points).toFixed(1)}`,
-      `${stats.rebounds} Rebounds (${SCORING_RULES.rebounds} pts) = ${(stats.rebounds * SCORING_RULES.rebounds).toFixed(1)}`,
-      `${stats.assists} Assists (${SCORING_RULES.assists} pts) = ${(stats.assists * SCORING_RULES.assists).toFixed(1)}`,
-      `${stats.blocks} Blocks (${SCORING_RULES.blocks} pts) = ${(stats.blocks * SCORING_RULES.blocks).toFixed(1)}`,
-      `${stats.steals} Steals (${SCORING_RULES.steals} pts) = ${(stats.steals * SCORING_RULES.steals).toFixed(1)}`,
-      `${stats.turnovers} Turnovers (${SCORING_RULES.turnovers} pts) = ${(stats.turnovers * SCORING_RULES.turnovers).toFixed(1)}`,
-      '',
-      `Total Fantasy Score = ${calculateScore().toFixed(1)}`
+      { label: 'Points', multiplier: SCORING_RULES.points, value: stats.points },
+      { label: 'Rebounds', multiplier: SCORING_RULES.rebounds, value: stats.rebounds },
+      { label: 'Assists', multiplier: SCORING_RULES.assists, value: stats.assists },
+      { label: 'Blocks', multiplier: SCORING_RULES.blocks, value: stats.blocks },
+      { label: 'Steals', multiplier: SCORING_RULES.steals, value: stats.steals },
+      { label: 'Turnovers', multiplier: SCORING_RULES.turnovers, value: stats.turnovers },
     ];
-    return lines.join('\n');
+
+    const displayLines = hideZeros ? lines.filter(l => l.value !== 0) : lines;
+
+    const formattedLines = displayLines.map(l => 
+      `${l.value} ${l.label} (${l.multiplier} ${Math.abs(l.multiplier) === 1 ? 'pt' : 'pts'}) = ${(l.value * l.multiplier).toFixed(1)}`
+    );
+
+    formattedLines.push('', `Total Fantasy Score = ${calculateScore().toFixed(1)}`);
+    return formattedLines.join('\n');
   };
 
   const copyToClipboard = () => {
@@ -195,10 +204,23 @@ export default function Dashboard() {
           {/* Right Sidebar - Visualization */}
           <div className="space-y-6">
             <Card className="glass-panel p-6 sticky top-6">
-              <h3 className="text-lg font-bold text-white mb-4 flex items-center gap-2">
-                <Activity className="w-5 h-5 text-primary" />
-                Score Breakdown
-              </h3>
+              <div className="flex items-center justify-between mb-4">
+                <h3 className="text-lg font-bold text-white flex items-center gap-2">
+                  <Activity className="w-5 h-5 text-primary" />
+                  Score Breakdown
+                </h3>
+                <div className="flex items-center space-x-2">
+                  <Checkbox 
+                    id="hide-zeros-main" 
+                    checked={hideZeros} 
+                    onCheckedChange={(v) => setHideZeros(!!v)}
+                    className="border-white/20 data-[state=checked]:bg-primary data-[state=checked]:border-primary"
+                  />
+                  <Label htmlFor="hide-zeros-main" className="text-xs text-muted-foreground cursor-pointer">
+                    Hide 0s
+                  </Label>
+                </div>
+              </div>
               
               <div className="space-y-4">
                 <div className="relative">

@@ -4,6 +4,8 @@ import { StatInput } from '@/components/StatInput';
 import { ScoreBreakdown } from '@/components/ScoreBreakdown';
 import { Button } from '@/components/ui/button';
 import { Card } from '@/components/ui/card';
+import { Checkbox } from '@/components/ui/checkbox';
+import { Label } from '@/components/ui/label';
 import { 
   Trophy, 
   Share2, 
@@ -62,6 +64,7 @@ export default function BaseballPage() {
     outRecorded: 0,
     earnedRun: 0,
   });
+  const [hideZeros, setHideZeros] = useState(false);
 
   const calculateHitterScore = () => {
     return Object.entries(hitterStats).reduce((acc, [key, val]) => {
@@ -81,15 +84,22 @@ export default function BaseballPage() {
     const rules = mode === 'hitter' ? HITTER_RULES : PITCHER_RULES;
     const stats = mode === 'hitter' ? hitterStats : pitcherStats;
     
-    const lines = Object.entries(stats).map(([key, val]) => {
-      const label = key.replace(/([A-Z])/g, ' $1').replace(/^./, str => str.toUpperCase());
-      const multiplier = rules[key as keyof typeof rules];
-      const pointsLabel = Math.abs(multiplier) === 1 ? 'pt' : 'pts';
-      return `${val} ${label} (${multiplier} ${pointsLabel}) = ${(val * multiplier).toFixed(1)}`;
-    });
+    const lines = Object.entries(stats)
+      .map(([key, val]) => {
+        const label = key.replace(/([A-Z])/g, ' $1').replace(/^./, str => str.toUpperCase());
+        const multiplier = rules[key as keyof typeof rules];
+        const pointsLabel = Math.abs(multiplier) === 1 ? 'pt' : 'pts';
+        return { label, multiplier, value: val, pointsLabel };
+      });
+
+    const displayLines = hideZeros ? lines.filter(l => l.value !== 0) : lines;
+
+    const formattedLines = displayLines.map(l => 
+      `${l.value} ${l.label} (${l.multiplier} ${l.pointsLabel}) = ${(l.value * l.multiplier).toFixed(1)}`
+    );
     
-    lines.push('', `Total Fantasy Score = ${currentScore.toFixed(1)}`);
-    return lines.join('\n');
+    formattedLines.push('', `Total Fantasy Score = ${currentScore.toFixed(1)}`);
+    return formattedLines.join('\n');
   };
 
   const copyToClipboard = () => {
@@ -190,10 +200,23 @@ export default function BaseballPage() {
 
             <div className="space-y-6">
               <Card className="glass-panel p-6 sticky top-6">
-                <h3 className="text-lg font-bold text-white mb-4 flex items-center gap-2">
-                  <Activity className="w-5 h-5 text-primary" />
-                  Score Breakdown
-                </h3>
+                <div className="flex items-center justify-between mb-4">
+                  <h3 className="text-lg font-bold text-white flex items-center gap-2">
+                    <Activity className="w-5 h-5 text-primary" />
+                    Score Breakdown
+                  </h3>
+                  <div className="flex items-center space-x-2">
+                    <Checkbox 
+                      id="hide-zeros-baseball" 
+                      checked={hideZeros} 
+                      onCheckedChange={(v) => setHideZeros(!!v)}
+                      className="border-white/20 data-[state=checked]:bg-primary data-[state=checked]:border-primary"
+                    />
+                    <Label htmlFor="hide-zeros-baseball" className="text-xs text-muted-foreground cursor-pointer">
+                      Hide 0s
+                    </Label>
+                  </div>
+                </div>
                 <div className="space-y-4">
                   <div className="relative">
                     <textarea
