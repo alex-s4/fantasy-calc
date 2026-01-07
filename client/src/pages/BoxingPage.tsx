@@ -19,7 +19,8 @@ import { useToast } from '@/hooks/use-toast';
 
 const BOXING_RULES = {
   punchesLanded: 0.2,
-  knockdowns: 10,
+  knockdowns: 12,
+  knockedDown: -12,
   win: 30
 };
 
@@ -29,6 +30,7 @@ export default function BoxingPage() {
   const [stats, setStats] = useState({
     punchesLanded: 0,
     knockdowns: 0,
+    knockedDown: 0,
     win: 0
   });
 
@@ -93,7 +95,8 @@ export default function BoxingPage() {
               </h2>
               <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
                 <StatInput label="Punches Landed" multiplier={0.2} value={stats.punchesLanded} onChangeValue={(v) => setStats(s => ({...s, punchesLanded: v}))} icon={<Zap className="w-4 h-4" />} />
-                <StatInput label="Knockdowns" multiplier={10} value={stats.knockdowns} onChangeValue={(v) => setStats(s => ({...s, knockdowns: v}))} icon={<Zap className="w-4 h-4" />} />
+                <StatInput label="Knockdowns" multiplier={12} value={stats.knockdowns} onChangeValue={(v) => setStats(s => ({...s, knockdowns: v}))} icon={<Zap className="w-4 h-4" />} />
+                <StatInput label="Knocked Down" multiplier={-12} value={stats.knockedDown} onChangeValue={(v) => setStats(s => ({...s, knockedDown: v}))} icon={<Shield className="w-4 h-4" />} className="[&_input]:text-red-400 [&_label]:text-red-400/80" />
                 <div className="space-y-4 p-4 bg-white/5 rounded-xl border border-white/10">
                   <Label className="text-sm text-muted-foreground uppercase tracking-wider">Outcome Bonuses</Label>
                   <div className="flex items-center justify-between">
