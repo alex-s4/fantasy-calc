@@ -38,11 +38,13 @@ export default function TimeConverterPage() {
 
   const calculateMmaDecimal = () => {
     if (!mmaTime) return "0.00";
-    const [minutesStr, secondsStr] = mmaTime.includes(":") ? mmaTime.split(":") : [mmaTime, "0"];
+    const [minutesStr, secondsStr] = mmaTime.includes(":")
+      ? mmaTime.split(":")
+      : [mmaTime, "0"];
     const minutes = Number(minutesStr || 0);
     const seconds = Number(secondsStr || 0);
     if (isNaN(minutes) || isNaN(seconds)) return "0.00";
-    
+
     const totalMinutes = (mmaRound - 1) * 5 + minutes;
     const decimalSeconds = seconds / 60;
     return (totalMinutes + decimalSeconds).toFixed(2);
@@ -62,22 +64,28 @@ export default function TimeConverterPage() {
   };
 
   const generateMmaBreakdownText = () => {
-    if (!mmaTime) return "Fight Ended at 0:00 of Round 1\n\nTotal Fight Time = 0:00 = 0 + (0/60) = 0.00";
-    const [minutesStr, secondsStr] = mmaTime.includes(":") ? mmaTime.split(":") : [mmaTime, "0"];
+    if (!mmaTime)
+      return "Fight Ended at 0:00 of Round 1\n\nTotal Fight Time = 0:00 = 0 + (0/60) = 0.00";
+    const [minutesStr, secondsStr] = mmaTime.includes(":")
+      ? mmaTime.split(":")
+      : [mmaTime, "0"];
     const minutes = Number(minutesStr || 0);
     const seconds = Number(secondsStr || 0);
-    if (isNaN(minutes) || isNaN(seconds)) return "Total: 0:00 = 0 + (0/60) = 0.00";
+    if (isNaN(minutes) || isNaN(seconds))
+      return "Total: 0:00 = 0 + (0/60) = 0.00";
 
     const totalMinutes = (mmaRound - 1) * 5 + minutes;
     const decimalVal = (totalMinutes + seconds / 60).toFixed(2);
     const totalTimeFormatted = `${totalMinutes}:${seconds.toString().padStart(2, "0")}`;
-    
-    return `Fight Ended at ${minutes}:${seconds.toString().padStart(2, "0") } of Round ${mmaRound}\n\nTotal Fight Time = ${totalTimeFormatted} = ${totalMinutes} + (${seconds}/60) = ${decimalVal}`;
+
+    return `Fight Ended at ${minutes}:${seconds.toString().padStart(2, "0")} of Round ${mmaRound}\n\nTotal Fight Time = ${totalTimeFormatted} = ${totalMinutes} + (${seconds}/60) = ${decimalVal}`;
   };
 
   const calculateBoxingDecimal = () => {
     if (!boxingTime) return "0.00";
-    const [minutesStr, secondsStr] = boxingTime.includes(":") ? boxingTime.split(":") : [boxingTime, "0"];
+    const [minutesStr, secondsStr] = boxingTime.includes(":")
+      ? boxingTime.split(":")
+      : [boxingTime, "0"];
     const minutes = Number(minutesStr || 0);
     const seconds = Number(secondsStr || 0);
     if (isNaN(minutes) || isNaN(seconds)) return "0.00";
@@ -88,11 +96,15 @@ export default function TimeConverterPage() {
   };
 
   const generateBoxingBreakdownText = () => {
-    if (!boxingTime) return "Fight Ended at 0:00 of Round 1\n\nTotal Fight Time = 0:00 = 0 + (0/60) = 0.00";
-    const [minutesStr, secondsStr] = boxingTime.includes(":") ? boxingTime.split(":") : [boxingTime, "0"];
+    if (!boxingTime)
+      return "Fight Ended at 0:00 of Round 1\n\nTotal Fight Time = 0:00 = 0 + (0/60) = 0.00";
+    const [minutesStr, secondsStr] = boxingTime.includes(":")
+      ? boxingTime.split(":")
+      : [boxingTime, "0"];
     const minutes = Number(minutesStr || 0);
     const seconds = Number(secondsStr || 0);
-    if (isNaN(minutes) || isNaN(seconds)) return "Total: 0:00 = 0 + (0/60) = 0.00";
+    if (isNaN(minutes) || isNaN(seconds))
+      return "Total: 0:00 = 0 + (0/60) = 0.00";
 
     const totalMinutes = (boxingRound - 1) * 3 + minutes;
     const decimalVal = (totalMinutes + seconds / 60).toFixed(2);
@@ -163,7 +175,7 @@ export default function TimeConverterPage() {
               </Link>
             </div>
           </div>
-          <div className="flex flex-col gap-4">
+          {/* <div className="flex flex-col gap-4">
             <div className="flex items-center gap-4 bg-white/5 p-4 rounded-2xl border border-white/10">
               <div className="p-3 bg-primary/20 rounded-xl text-primary">
                 <Clock className="w-8 h-8 text-primary" />
@@ -203,7 +215,7 @@ export default function TimeConverterPage() {
                 </div>
               </div>
             </div>
-          </div>
+          </div> */}
         </header>
 
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
@@ -302,7 +314,10 @@ export default function TimeConverterPage() {
                         onChange={() => setMmaRound(round)}
                         className="w-4 h-4 border-white/20 text-primary focus:ring-primary bg-transparent"
                       />
-                      <Label htmlFor={`round-${round}`} className="cursor-pointer font-bold">
+                      <Label
+                        htmlFor={`round-${round}`}
+                        className="cursor-pointer font-bold"
+                      >
                         R{round}
                       </Label>
                     </div>
@@ -382,7 +397,10 @@ export default function TimeConverterPage() {
                         onChange={() => setBoxingRound(round)}
                         className="w-4 h-4 border-white/20 text-primary focus:ring-primary bg-transparent"
                       />
-                      <Label htmlFor={`boxing-round-${round}`} className="cursor-pointer font-bold text-xs">
+                      <Label
+                        htmlFor={`boxing-round-${round}`}
+                        className="cursor-pointer font-bold text-xs"
+                      >
                         R{round}
                       </Label>
                     </div>
