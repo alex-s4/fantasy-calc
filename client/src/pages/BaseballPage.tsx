@@ -10,7 +10,7 @@ import { Trophy, Share2, Activity, User, Zap, Star, Target, Flag, RotateCcw } fr
 import { motion } from 'framer-motion';
 import { useToast } from '@/hooks/use-toast';
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
-import logoPng from "@assets/generated_images/minimalist_sports_fantasy_calculator_logo.png";
+import logoPng from "@assets/generated_images/minimalist_single-color_sports_vector_logo.png";
 
 const HITTER_RULES = {
   single: 3,

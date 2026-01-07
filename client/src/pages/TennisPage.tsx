@@ -8,7 +8,7 @@ import { Checkbox } from "@/components/ui/checkbox";
 import { Label } from "@/components/ui/label";
 import { Trophy, Share2, Activity, Zap, Target, RotateCcw, CircleDot } from "lucide-react";
 import { useToast } from "@/hooks/use-toast";
-import logoPng from "@assets/generated_images/minimalist_sports_fantasy_calculator_logo.png";
+import logoPng from "@assets/generated_images/minimalist_single-color_sports_vector_logo.png";
 
 const TENNIS_RULES = {
   ace: 0.5,

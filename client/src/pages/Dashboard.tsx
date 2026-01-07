@@ -10,7 +10,7 @@ import { Label } from "@/components/ui/label";
 import { Trophy, History, Trash2, Save, Dribbble, Hand, Share2, ShieldAlert, Grab, Activity, RotateCcw } from "lucide-react";
 import { motion, AnimatePresence } from "framer-motion";
 import { useToast } from "@/hooks/use-toast";
-import logoPng from "@assets/generated_images/minimalist_sports_fantasy_calculator_logo.png";
+import logoPng from "@assets/generated_images/minimalist_single-color_sports_vector_logo.png";
 
 const SCORING_RULES = {
   points: 1,

@@ -6,7 +6,7 @@ import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { Trophy, Clock, ArrowRightLeft, Copy, Share2, RotateCcw } from "lucide-react";
 import { useToast } from "@/hooks/use-toast";
-import logoPng from "@assets/generated_images/minimalist_sports_fantasy_calculator_logo.png";
+import logoPng from "@assets/generated_images/minimalist_single-color_sports_vector_logo.png";
 
 export default function TimeConverterPage() {
   const { toast } = useToast();
