@@ -19,6 +19,8 @@ export default function TimeConverterPage() {
   const [time, setTime] = useState("");
   const [mmaRound, setMmaRound] = useState(1);
   const [mmaTime, setMmaTime] = useState("");
+  const [boxingRound, setBoxingRound] = useState(1);
+  const [boxingTime, setBoxingTime] = useState("");
 
   const calculateDecimal = () => {
     if (!time) return "0.00";
@@ -46,9 +48,6 @@ export default function TimeConverterPage() {
     return (totalMinutes + decimalSeconds).toFixed(2);
   };
 
-  const decimalValue = calculateDecimal();
-  const mmaDecimalValue = calculateMmaDecimal();
-
   const generateBreakdownText = () => {
     if (!time) return "Total: 0:00 = 0 + (0/60) = 0.00";
     const [minutesStr, secondsStr] = time.includes(":")
@@ -73,8 +72,38 @@ export default function TimeConverterPage() {
     const decimalVal = (totalMinutes + seconds / 60).toFixed(2);
     const totalTimeFormatted = `${totalMinutes}:${seconds.toString().padStart(2, "0")}`;
     
-    return `Fight Ended at ${minutes}:${seconds.toString().padStart(2, "0")} of Round ${mmaRound}\n\nTotal Fight Time = ${totalTimeFormatted} = ${totalMinutes} + (${seconds}/60) = ${decimalVal}`;
+    return `Fight Ended at ${minutes}:${seconds.toString().padStart(2, "0") } of Round ${mmaRound}\n\nTotal Fight Time = ${totalTimeFormatted} = ${totalMinutes} + (${seconds}/60) = ${decimalVal}`;
   };
+
+  const calculateBoxingDecimal = () => {
+    if (!boxingTime) return "0.00";
+    const [minutesStr, secondsStr] = boxingTime.includes(":") ? boxingTime.split(":") : [boxingTime, "0"];
+    const minutes = Number(minutesStr || 0);
+    const seconds = Number(secondsStr || 0);
+    if (isNaN(minutes) || isNaN(seconds)) return "0.00";
+
+    const totalMinutes = (boxingRound - 1) * 3 + minutes;
+    const decimalSeconds = seconds / 60;
+    return (totalMinutes + decimalSeconds).toFixed(2);
+  };
+
+  const generateBoxingBreakdownText = () => {
+    if (!boxingTime) return "Fight Ended at 0:00 of Round 1\n\nTotal Fight Time = 0:00 = 0 + (0/60) = 0.00";
+    const [minutesStr, secondsStr] = boxingTime.includes(":") ? boxingTime.split(":") : [boxingTime, "0"];
+    const minutes = Number(minutesStr || 0);
+    const seconds = Number(secondsStr || 0);
+    if (isNaN(minutes) || isNaN(seconds)) return "Total: 0:00 = 0 + (0/60) = 0.00";
+
+    const totalMinutes = (boxingRound - 1) * 3 + minutes;
+    const decimalVal = (totalMinutes + seconds / 60).toFixed(2);
+    const totalTimeFormatted = `${totalMinutes}:${seconds.toString().padStart(2, "0")}`;
+
+    return `Fight Ended at ${minutes}:${seconds.toString().padStart(2, "0")} of Round ${boxingRound}\n\nTotal Fight Time = ${totalTimeFormatted} = ${totalMinutes} + (${seconds}/60) = ${decimalVal}`;
+  };
+
+  const decimalValue = calculateDecimal();
+  const mmaDecimalValue = calculateMmaDecimal();
+  const boxingDecimalValue = calculateBoxingDecimal();
 
   const copyToClipboard = () => {
     navigator.clipboard.writeText(generateBreakdownText());
@@ -89,6 +118,14 @@ export default function TimeConverterPage() {
     toast({
       title: "Copied!",
       description: "MMA breakdown copied to clipboard.",
+    });
+  };
+
+  const copyBoxingToClipboard = () => {
+    navigator.clipboard.writeText(generateBoxingBreakdownText());
+    toast({
+      title: "Copied!",
+      description: "Boxing breakdown copied to clipboard.",
     });
   };
 
@@ -150,6 +187,19 @@ export default function TimeConverterPage() {
                 </p>
                 <div className="text-3xl font-bold font-mono text-white glow-text">
                   {mmaDecimalValue}
+                </div>
+              </div>
+            </div>
+            <div className="flex items-center gap-4 bg-white/5 p-4 rounded-2xl border border-white/10">
+              <div className="p-3 bg-primary/20 rounded-xl text-primary">
+                <Trophy className="w-8 h-8 text-primary" />
+              </div>
+              <div>
+                <p className="text-sm text-muted-foreground uppercase tracking-wider">
+                  Boxing Fight Time
+                </p>
+                <div className="text-3xl font-bold font-mono text-white glow-text">
+                  {boxingDecimalValue}
                 </div>
               </div>
             </div>
@@ -289,6 +339,86 @@ export default function TimeConverterPage() {
                 >
                   <Share2 className="w-5 h-5 mr-2" />
                   Copy MMA Breakdown
+                </Button>
+              </div>
+            </div>
+          </Card>
+
+          <Card className="glass-panel p-8 space-y-8">
+            <div className="flex items-center justify-between gap-3">
+              <div className="flex items-center gap-3">
+                <Clock className="w-6 h-6 text-primary" />
+                <h2 className="text-2xl font-bold text-white uppercase italic">
+                  Boxing Fight Time
+                </h2>
+              </div>
+              <Button
+                variant="outline"
+                size="sm"
+                onClick={() => {
+                  setBoxingTime("");
+                  setBoxingRound(1);
+                }}
+                className="h-8 border-white/10 hover:bg-white/5"
+              >
+                <RotateCcw className="w-3 h-3 mr-2" />
+                Clear
+              </Button>
+            </div>
+
+            <div className="space-y-6">
+              <div className="space-y-4">
+                <Label className="text-sm font-semibold text-muted-foreground uppercase tracking-wider">
+                  Select Round
+                </Label>
+                <div className="grid grid-cols-4 sm:grid-cols-6 gap-3">
+                  {[1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12].map((round) => (
+                    <div key={round} className="flex items-center space-x-2">
+                      <input
+                        type="radio"
+                        id={`boxing-round-${round}`}
+                        name="boxing-round"
+                        checked={boxingRound === round}
+                        onChange={() => setBoxingRound(round)}
+                        className="w-4 h-4 border-white/20 text-primary focus:ring-primary bg-transparent"
+                      />
+                      <Label htmlFor={`boxing-round-${round}`} className="cursor-pointer font-bold text-xs">
+                        R{round}
+                      </Label>
+                    </div>
+                  ))}
+                </div>
+              </div>
+
+              <div className="space-y-2">
+                <Label
+                  htmlFor="boxing-time-input"
+                  className="text-sm font-semibold text-muted-foreground uppercase tracking-wider"
+                >
+                  Time in Round (MM:SS)
+                </Label>
+                <Input
+                  id="boxing-time-input"
+                  placeholder="mm:ss"
+                  value={boxingTime}
+                  onChange={(e) => setBoxingTime(e.target.value)}
+                  className="bg-black/40 border-white/10 text-2xl h-16 text-center font-mono focus:border-primary"
+                />
+              </div>
+
+              <div className="space-y-4">
+                <textarea
+                  readOnly
+                  value={generateBoxingBreakdownText()}
+                  className="w-full h-32 bg-black/40 border border-white/10 rounded-xl p-4 font-mono text-sm text-muted-foreground focus:outline-none resize-none"
+                />
+                <Button
+                  onClick={copyBoxingToClipboard}
+                  size="lg"
+                  className="w-full text-lg h-14 bg-primary hover:bg-primary/90"
+                >
+                  <Share2 className="w-5 h-5 mr-2" />
+                  Copy Boxing Breakdown
                 </Button>
               </div>
             </div>
