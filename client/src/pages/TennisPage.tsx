@@ -18,12 +18,12 @@ import {
 import { useToast } from "@/hooks/use-toast";
 
 const TENNIS_RULES = {
-  ace: 0.4,
-  doubleFault: -1,
-  gameWon: 0.25,
-  gameLost: -0.05,
-  setWon: 2,
-  setLost: -1
+  ace: 0.5,
+  doubleFault: -0.5,
+  gameWon: 1,
+  gameLost: -1,
+  setWon: 3,
+  setLost: -3
 };
 
 export default function TennisPage() {
@@ -135,12 +135,12 @@ export default function TennisPage() {
               </div>
 
               <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-                <StatInput label="Aces" multiplier={0.4} value={stats.ace} onChangeValue={(v) => setStats(s => ({...s, ace: v}))} icon={<Zap className="w-4 h-4" />} />
-                <StatInput label="Double Faults" multiplier={-1} value={stats.doubleFault} onChangeValue={(v) => setStats(s => ({...s, doubleFault: v}))} icon={<Activity className="w-4 h-4" />} className="[&_input]:text-red-400 [&_label]:text-red-400/80" />
-                <StatInput label="Games Won" multiplier={0.25} value={stats.gameWon} onChangeValue={(v) => setStats(s => ({...s, gameWon: v}))} icon={<Target className="w-4 h-4" />} />
-                <StatInput label="Games Lost" multiplier={-0.05} value={stats.gameLost} onChangeValue={(v) => setStats(s => ({...s, gameLost: v}))} icon={<Activity className="w-4 h-4" />} className="[&_input]:text-red-400 [&_label]:text-red-400/80" />
-                <StatInput label="Sets Won" multiplier={2} value={stats.setWon} onChangeValue={(v) => setStats(s => ({...s, setWon: v}))} icon={<Zap className="w-4 h-4" />} />
-                <StatInput label="Sets Lost" multiplier={-1} value={stats.setLost} onChangeValue={(v) => setStats(s => ({...s, setLost: v}))} icon={<Activity className="w-4 h-4" />} className="[&_input]:text-red-400 [&_label]:text-red-400/80" />
+                <StatInput label="Aces" multiplier={0.5} value={stats.ace} onChangeValue={(v) => setStats(s => ({...s, ace: v}))} icon={<Zap className="w-4 h-4" />} />
+                <StatInput label="Double Faults" multiplier={-0.5} value={stats.doubleFault} onChangeValue={(v) => setStats(s => ({...s, doubleFault: v}))} icon={<Activity className="w-4 h-4" />} className="[&_input]:text-red-400 [&_label]:text-red-400/80" />
+                <StatInput label="Games Won" multiplier={1} value={stats.gameWon} onChangeValue={(v) => setStats(s => ({...s, gameWon: v}))} icon={<Target className="w-4 h-4" />} />
+                <StatInput label="Games Lost" multiplier={-1} value={stats.gameLost} onChangeValue={(v) => setStats(s => ({...s, gameLost: v}))} icon={<Activity className="w-4 h-4" />} className="[&_input]:text-red-400 [&_label]:text-red-400/80" />
+                <StatInput label="Sets Won" multiplier={3} value={stats.setWon} onChangeValue={(v) => setStats(s => ({...s, setWon: v}))} icon={<Zap className="w-4 h-4" />} />
+                <StatInput label="Sets Lost" multiplier={-3} value={stats.setLost} onChangeValue={(v) => setStats(s => ({...s, setLost: v}))} icon={<Activity className="w-4 h-4" />} className="[&_input]:text-red-400 [&_label]:text-red-400/80" />
               </div>
             </Card>
           </div>
