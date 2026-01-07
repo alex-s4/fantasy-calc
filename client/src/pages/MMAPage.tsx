@@ -21,6 +21,7 @@ const MMA_RULES = {
   significantStrikes: 0.5,
   takedowns: 5,
   knockdowns: 10,
+  submissionAttempt: 4,
   win: 30,
   finishBonus: 60
 };
@@ -32,6 +33,7 @@ export default function MMAPage() {
     significantStrikes: 0,
     takedowns: 0,
     knockdowns: 0,
+    submissionAttempt: 0,
     win: 0,
     finishBonus: 0
   });
@@ -99,6 +101,7 @@ export default function MMAPage() {
                 <StatInput label="Sig. Strikes" multiplier={0.5} value={stats.significantStrikes} onChangeValue={(v) => setStats(s => ({...s, significantStrikes: v}))} icon={<Zap className="w-4 h-4" />} />
                 <StatInput label="Takedowns" multiplier={5} value={stats.takedowns} onChangeValue={(v) => setStats(s => ({...s, takedowns: v}))} icon={<Target className="w-4 h-4" />} />
                 <StatInput label="Knockdowns" multiplier={10} value={stats.knockdowns} onChangeValue={(v) => setStats(s => ({...s, knockdowns: v}))} icon={<Zap className="w-4 h-4" />} />
+                <StatInput label="Sub. Attempt" multiplier={4} value={stats.submissionAttempt} onChangeValue={(v) => setStats(s => ({...s, submissionAttempt: v}))} icon={<Target className="w-4 h-4" />} />
                 <div className="space-y-4 p-4 bg-white/5 rounded-xl border border-white/10">
                   <Label className="text-sm text-muted-foreground uppercase tracking-wider">Outcome Bonuses</Label>
                   <div className="flex flex-col gap-3">
