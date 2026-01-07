@@ -20,8 +20,16 @@ import { useToast } from '@/hooks/use-toast';
 const BOXING_RULES = {
   punchesLanded: 0.2,
   knockdowns: 12,
-  knockedDown: -12,
-  win: 30
+  knockedDown: -12
+};
+
+const FIGHT_CONCLUSION_RULES = {
+  round12: 100,
+  round36: 75,
+  round710: 50,
+  round1112: 25,
+  decision: 20,
+  none: 0
 };
 
 export default function BoxingPage() {
@@ -30,14 +38,15 @@ export default function BoxingPage() {
   const [stats, setStats] = useState({
     punchesLanded: 0,
     knockdowns: 0,
-    knockedDown: 0,
-    win: 0
+    knockedDown: 0
   });
+  const [conclusion, setConclusion] = useState<keyof typeof FIGHT_CONCLUSION_RULES>('none');
 
   const calculateScore = () => {
-    return Object.entries(stats).reduce((acc, [key, val]) => {
+    const baseScore = Object.entries(stats).reduce((acc, [key, val]) => {
       return acc + (val * BOXING_RULES[key as keyof typeof BOXING_RULES]);
     }, 0);
+    return baseScore + FIGHT_CONCLUSION_RULES[conclusion];
   };
 
   const currentScore = calculateScore();
@@ -48,6 +57,22 @@ export default function BoxingPage() {
       const multiplier = BOXING_RULES[key as keyof typeof BOXING_RULES];
       return { label, multiplier, value: val };
     });
+
+    if (conclusion !== 'none' || !hideZeros) {
+      const labelMap: Record<string, string> = {
+        round12: 'Rounds 1-2 Win',
+        round36: 'Rounds 3-6 Win',
+        round710: 'Rounds 7-10 Win',
+        round1112: 'Rounds 11-12 Win',
+        decision: 'Decision Win',
+        none: 'Draw/Loss'
+      };
+      lines.push({
+        label: labelMap[conclusion],
+        multiplier: FIGHT_CONCLUSION_RULES[conclusion],
+        value: 1
+      });
+    }
 
     const displayLines = hideZeros ? lines.filter(l => l.value !== 0) : lines;
     const formattedLines = displayLines.map(l => 
@@ -98,10 +123,31 @@ export default function BoxingPage() {
                 <StatInput label="Knockdowns" multiplier={12} value={stats.knockdowns} onChangeValue={(v) => setStats(s => ({...s, knockdowns: v}))} icon={<Zap className="w-4 h-4" />} />
                 <StatInput label="Knocked Down" multiplier={-12} value={stats.knockedDown} onChangeValue={(v) => setStats(s => ({...s, knockedDown: v}))} icon={<Shield className="w-4 h-4" />} className="[&_input]:text-red-400 [&_label]:text-red-400/80" />
                 <div className="space-y-4 p-4 bg-white/5 rounded-xl border border-white/10">
-                  <Label className="text-sm text-muted-foreground uppercase tracking-wider">Outcome Bonuses</Label>
-                  <div className="flex items-center justify-between">
-                    <Label htmlFor="boxing-win">Win Bonus (+30)</Label>
-                    <Checkbox id="boxing-win" checked={stats.win === 1} onCheckedChange={(v) => setStats(s => ({...s, win: v ? 1 : 0}))} />
+                  <Label className="text-sm text-muted-foreground uppercase tracking-wider">Fight Conclusion Bonus</Label>
+                  <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 mt-2">
+                    {[
+                      { id: 'round12', label: 'Rounds 1-2 Win', pts: 100 },
+                      { id: 'round36', label: 'Rounds 3-6 Win', pts: 75 },
+                      { id: 'round710', label: 'Rounds 7-10 Win', pts: 50 },
+                      { id: 'round1112', label: 'Rounds 11-12 Win', pts: 25 },
+                      { id: 'decision', label: 'Decision Win', pts: 20 },
+                      { id: 'none', label: 'Draw/Loss', pts: 0 }
+                    ].map((opt) => (
+                      <div key={opt.id} className="flex items-center space-x-2">
+                        <input
+                          type="radio"
+                          id={opt.id}
+                          name="conclusion"
+                          className="w-4 h-4 border-white/20 text-primary focus:ring-primary bg-transparent"
+                          checked={conclusion === opt.id}
+                          onChange={() => setConclusion(opt.id as any)}
+                        />
+                        <Label htmlFor={opt.id} className="text-sm cursor-pointer flex justify-between w-full">
+                          <span>{opt.label}</span>
+                          <span className="text-primary font-mono">+{opt.pts}</span>
+                        </Label>
+                      </div>
+                    ))}
                   </div>
                 </div>
               </div>
@@ -119,7 +165,16 @@ export default function BoxingPage() {
               <textarea readOnly value={generateBreakdownText()} className="w-full h-48 bg-black/40 border border-white/10 rounded-xl p-4 font-mono text-sm text-muted-foreground mb-4" />
               <Button onClick={copyToClipboard} className="w-full"><Share2 className="w-4 h-4 mr-2" /> Copy Breakdown</Button>
               <div className="h-[250px] mt-6">
-                <ScoreBreakdown stats={stats} rules={BOXING_RULES} />
+                <ScoreBreakdown 
+                  stats={{
+                    ...stats,
+                    conclusion: FIGHT_CONCLUSION_RULES[conclusion]
+                  }} 
+                  rules={{
+                    ...BOXING_RULES,
+                    conclusion: 1
+                  }} 
+                />
               </div>
             </Card>
           </div>
