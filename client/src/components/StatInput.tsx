@@ -46,7 +46,8 @@ export function StatInput({
         <input
           type="number"
           min="0"
-          className="w-full text-center bg-transparent border-none text-2xl font-bold font-mono focus:ring-0 p-0 [appearance:textfield] [&::-webkit-outer-spin-button]:appearance-none [&::-webkit-inner-spin-button]:appearance-none"
+          placeholder="0"
+          className="w-full text-center bg-transparent border-none text-2xl font-bold font-mono focus:ring-0 p-0 [appearance:textfield] [&::-webkit-outer-spin-button]:appearance-none [&::-webkit-inner-spin-button]:appearance-none placeholder:text-muted-foreground/30"
           value={value === 0 ? '' : value}
           onChange={(e) => {
             const val = e.target.value === '' ? 0 : parseInt(e.target.value);
