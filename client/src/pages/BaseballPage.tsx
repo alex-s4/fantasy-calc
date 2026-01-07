@@ -150,9 +150,9 @@ export default function BaseballPage() {
               <h1 className="text-4xl md:text-5xl font-extrabold tracking-tight text-white font-display uppercase italic">
                 GT FANTASY<span className="text-primary ml-2">CALC</span>
               </h1>
-              <p className="mt-2 text-muted-foreground text-lg">
+              {/* <p className="mt-2 text-muted-foreground text-lg">
                 Baseball PrizePicks scoring calculator
-              </p>
+              </p> */}
             </div>
             <div className="flex flex-wrap gap-2">
               <Link href="/">
@@ -360,9 +360,9 @@ export default function BaseballPage() {
               <div className="bg-gradient-to-br from-primary/20 to-transparent p-6 rounded-2xl border border-primary/20">
                 <h4 className="font-bold text-white mb-2">MLB Pro Tip</h4>
                 <p className="text-sm text-primary-foreground/80">
-                  {mode === 'hitter' 
+                  {/* {mode === 'hitter' 
                     ? "Triples and Stolen Bases are high-value offensive stats. Speed players often have higher ceilings on PrizePicks."
-                    : "Pitcher volume is key. Each out recorded adds up, making starters who go deep into games extremely valuable."}
+                    : "Pitcher volume is key. Each out recorded adds up, making starters who go deep into games extremely valuable."} */}
                 </p>
               </div>
             </div>
