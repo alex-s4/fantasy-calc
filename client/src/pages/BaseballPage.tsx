@@ -188,8 +188,38 @@ export default function BaseballPage() {
 
                 <TabsContent value="pitcher" className="mt-0">
                   <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-                    <StatInput label="Win" multiplier={PITCHER_RULES.win} value={pitcherStats.win} onChangeValue={(v) => setPitcherStats(s => ({...s, win: v}))} icon={<Trophy className="w-4 h-4" />} />
-                    <StatInput label="Quality Start" multiplier={PITCHER_RULES.qualityStart} value={pitcherStats.qualityStart} onChangeValue={(v) => setPitcherStats(s => ({...s, qualityStart: v}))} icon={<Star className="w-4 h-4" />} />
+                    <div className="flex flex-col space-y-2 p-4 bg-white/5 rounded-xl border border-white/10 h-full justify-center">
+                      <div className="flex items-center justify-between">
+                        <Label htmlFor="win-checkbox" className="text-sm font-medium text-muted-foreground flex items-center gap-2">
+                          <Trophy className="w-4 h-4" />
+                          Win
+                        </Label>
+                        <Checkbox 
+                          id="win-checkbox" 
+                          checked={pitcherStats.win === 1}
+                          onCheckedChange={(checked) => setPitcherStats(s => ({...s, win: checked ? 1 : 0}))}
+                          className="border-white/20 data-[state=checked]:bg-primary data-[state=checked]:border-primary"
+                        />
+                      </div>
+                      <p className="text-xs text-primary font-medium">+6.0 pts</p>
+                    </div>
+
+                    <div className="flex flex-col space-y-2 p-4 bg-white/5 rounded-xl border border-white/10 h-full justify-center">
+                      <div className="flex items-center justify-between">
+                        <Label htmlFor="qs-checkbox" className="text-sm font-medium text-muted-foreground flex items-center gap-2">
+                          <Star className="w-4 h-4" />
+                          Quality Start
+                        </Label>
+                        <Checkbox 
+                          id="qs-checkbox" 
+                          checked={pitcherStats.qualityStart === 1}
+                          onCheckedChange={(checked) => setPitcherStats(s => ({...s, qualityStart: checked ? 1 : 0}))}
+                          className="border-white/20 data-[state=checked]:bg-primary data-[state=checked]:border-primary"
+                        />
+                      </div>
+                      <p className="text-xs text-primary font-medium">+4.0 pts</p>
+                    </div>
+
                     <StatInput label="Strikeout" multiplier={PITCHER_RULES.strikeout} value={pitcherStats.strikeout} onChangeValue={(v) => setPitcherStats(s => ({...s, strikeout: v}))} icon={<Zap className="w-4 h-4" />} />
                     <StatInput label="Out Recorded" multiplier={PITCHER_RULES.outRecorded} value={pitcherStats.outRecorded} onChangeValue={(v) => setPitcherStats(s => ({...s, outRecorded: v}))} icon={<Target className="w-4 h-4" />} />
                     <StatInput label="Earned Run" multiplier={PITCHER_RULES.earnedRun} value={pitcherStats.earnedRun} onChangeValue={(v) => setPitcherStats(s => ({...s, earnedRun: v}))} className="[&_input]:text-red-400 [&_label]:text-red-400/80" icon={<RotateCcw className="w-4 h-4" />} />
