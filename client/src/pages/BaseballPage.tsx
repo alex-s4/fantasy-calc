@@ -251,7 +251,7 @@ export default function BaseballPage() {
                     </div>
 
                     <StatInput label="Strikeout" multiplier={PITCHER_RULES.strikeout} value={pitcherStats.strikeout} onChangeValue={(v) => setPitcherStats(s => ({...s, strikeout: v}))} icon={<Zap className="w-4 h-4" />} />
-                    <StatInput label="Innings Pitched" multiplier={3} value={pitcherStats.inningsPitched} onChangeValue={(v) => setPitcherStats(s => ({...s, inningsPitched: v}))} icon={<Target className="w-4 h-4" />} />
+                    <StatInput label="Innings Pitched (3 Outs)" multiplier={3} value={pitcherStats.inningsPitched} onChangeValue={(v) => setPitcherStats(s => ({...s, inningsPitched: v}))} icon={<Target className="w-4 h-4" />} />
                     <StatInput label="Earned Run" multiplier={PITCHER_RULES.earnedRun} value={pitcherStats.earnedRun} onChangeValue={(v) => setPitcherStats(s => ({...s, earnedRun: v}))} className="[&_input]:text-red-400 [&_label]:text-red-400/80" icon={<RotateCcw className="w-4 h-4" />} />
                   </div>
                 </TabsContent>
